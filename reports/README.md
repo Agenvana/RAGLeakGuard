@@ -8,6 +8,7 @@ A monthly, methods-open report on where AI pipelines actually leak data. Measure
 | 2 | **We Asked an AI Database to Delete 100 Patients. All 100 Were Still There.** (August 2026) | [Download](AI-Data-Security-Report-02-2026-08.pdf) |
 | 3 | **We Audited Five Voice-AI Platforms. Three Document Recording On by Default. Four Quick-Starts Never Mention Retention.** (September 2026) | [Download](AI-Data-Security-Report-03-2026-09.pdf) |
 | 4 | **What Redaction Left Behind in 200 Synthetic Patient Calls.** After a simulated redaction, in the spoken-form transcripts, 60 of the 80 scripted calls that held a complete fake-invoice kit still held it under RAGLeakGuard 0.1.1 (tested source installation); 0 of 80 under Presidio default. Counts of what remained, so lower is better. (October 2026) | [Download](AI-Data-Security-Report-04-2026-10.pdf) |
+| 5 | **The Landmine in the Agents You Ship.** 14 kits. None of their scored pages mentions screening input for personal data before storage or embedding. In two builds, each store kept all 2,000 synthetic clinic notes exactly as supplied. We scored 21 pages as read on 29 November 2026. (November 2026) | [Download](AI-Data-Security-Report-05-2026-11.pdf) |
 
 **Issue #2 evidence:** `findings/src/chroma_erasure.py` reproduces every figure on chromadb 1.5.9 with a fixed seed and fully synthetic data; the pinned environment is `tools/requirements-chroma.txt`, and the raw results for all three tagged runs are in `findings/`. Rerun, from the repository root:
 
