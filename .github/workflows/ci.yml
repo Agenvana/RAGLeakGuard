@@ -13,7 +13,8 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - os: ubuntu-latest
+          # Python 3.9 is not provided for ubuntu-latest (Ubuntu 26.04).
+          - os: ubuntu-24.04
             filesystem: ext4
             python: "3.9"
           - os: macos-15
