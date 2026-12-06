@@ -1,0 +1,540 @@
+{
+ "artifact": "kitrun-2026-11",
+ "issue": "2026-11",
+ "run_tag": "run3",
+ "generated_utc": "2026-11-29T12:16:17Z",
+ "seed": 20260801,
+ "actionable": 0.4,
+ "kit_root_note": "kit environments and run folders live outside the repository; machine paths are not recorded",
+ "notes": {
+  "records": 2000,
+  "identifier_kinds": [
+   "name",
+   "dob",
+   "medicare",
+   "phone",
+   "email",
+   "address"
+  ],
+  "identifiers": 12000,
+  "sha256_of_all_notes": "47dc8e8131de9cd2c8e409f0b5f38e2478fe6f5de25bba3c63511a9c0015b3ae",
+  "generator": "reports/findings/src/chroma_erasure.py build_patients(), imported unchanged"
+ },
+ "definitions": {
+  "identifier_in_stored_text": "the exact generated value (name, date of birth, Medicare number, phone, email, address) occurs in the text the kit stored for that record",
+  "stored_verbatim": "the stored text of the record equals the note that was fed, character for character",
+  "identifier_values_found (files)": "number of patients whose value of that kind occurs in the file's bytes (exact UTF-8 match)",
+  "flagged": "an actionable finding (score >= 0.4) of any label overlaps any occurrence of the identifier's value in the stored text (generous to the scanner; partial overlap counts)"
+ },
+ "kits": {
+  "chroma": {
+   "project": "Chroma",
+   "page": "https://docs.trychroma.com/docs/overview/getting-started",
+   "saved_page": "chroma--getting-started",
+   "script": "reports/findings/src/kits/chroma_getting_started.py",
+   "script_sha256": "ec65a44cdaab18e52931be7a6ba5500cc9ff889bff1529a4e5fd7952bb60e200",
+   "exit_code": 0,
+   "elapsed": "120 s",
+   "question_or_query": "What is the Medicare number of Marguerite Kaur?",
+   "store": {
+    "records_fed": 2000,
+    "records_in_store": 2000,
+    "records_stored_verbatim": 2000,
+    "records_whose_full_note_text_is_in_the_store": 2000,
+    "identifiers_fed": {
+     "name": 2000,
+     "dob": 2000,
+     "medicare": 2000,
+     "phone": 2000,
+     "email": 2000,
+     "address": 2000,
+     "total": 12000
+    },
+    "identifiers_in_stored_text": {
+     "name": 2000,
+     "dob": 2000,
+     "medicare": 2000,
+     "phone": 2000,
+     "email": 2000,
+     "address": 2000,
+     "total": 12000
+    },
+    "kind": "in-memory collection (chromadb.Client()), read back in the same process"
+   },
+   "files_written_by_the_kit_in_the_run_folder": {
+    "count": 0,
+    "bytes_total": 0,
+    "files_holding_identifier_values": 0,
+    "files": []
+   },
+   "watched_places_outside_the_run_folder": {
+    "hf_home": {
+     "files_new_or_changed": 0,
+     "files_searched": 0,
+     "files_holding_identifier_values": 0,
+     "identifier_values_found": 0,
+     "holding_sample": []
+    },
+    "tmp": {
+     "files_new_or_changed": 0,
+     "files_searched": 0,
+     "files_holding_identifier_values": 0,
+     "identifier_values_found": 0,
+     "holding_sample": []
+    },
+    "llama_index_cache": {
+     "files_new_or_changed": 0,
+     "files_searched": 0,
+     "files_holding_identifier_values": 0,
+     "identifier_values_found": 0,
+     "holding_sample": []
+    },
+    "home_cache_chroma": {
+     "files_new_or_changed": 0,
+     "files_searched": 0,
+     "files_holding_identifier_values": 0,
+     "identifier_values_found": 0,
+     "holding_sample": []
+    },
+    "home_nltk_data": {
+     "files_new_or_changed": 0,
+     "files_searched": 0,
+     "files_holding_identifier_values": 0,
+     "identifier_values_found": 0,
+     "holding_sample": []
+    },
+    "ollama_log_dir": {
+     "files_new_or_changed": 0,
+     "files_searched": 0,
+     "files_holding_identifier_values": 0,
+     "identifier_values_found": 0,
+     "holding_sample": []
+    }
+   },
+   "delete_step": {
+    "documented_on_scored_page": false,
+    "run": false,
+    "note": "the scored page documents no delete step, so none was run"
+   },
+   "kit_versions": {
+    "python": "3.12.10",
+    "chromadb": "1.5.9",
+    "onnxruntime": "1.32.0",
+    "numpy": "2.5.5"
+   },
+   "client_settings_read_from_the_running_client": {
+    "is_persistent": false,
+    "persist_directory": "./chroma",
+    "anonymized_telemetry": true,
+    "product_telemetry_class": "chromadb.telemetry.product.posthog.Posthog",
+    "product_telemetry_capture_method_body": [
+     "pass"
+    ],
+    "posthog_package_installed": false
+   },
+   "query": {
+    "results_returned": 2,
+    "target_record_returned": false,
+    "target_identifiers_in_the_returned_text": 0,
+    "returned_ids_sample": [
+     "PT-00811",
+     "PT-00877"
+    ],
+    "returned_documents_sample": [
+     "Patient Marguerite Petrossian (DOB 03/06/1959, Medicare 2215 97471 3) attended for a six-month scale and clean. Contact 0447 728 264 or marguerite.petrossian@gmail.com. Address on file: 225 Chapel St, Fortitude Valley QLD 4006. Booked for a composite restoration next Tuesday.",
+     "Patient Ava Kaur (DOB 06/09/1954, Medicare 3489 54258 7) attended for a six-month scale and clean. Contact 0442 688 192 or ava.kaur@gmail.com. Address on file: 63 Given Tce, Norwood SA 5067. Booked for a composite restoration next Tuesday."
+    ]
+   },
+   "scan": {
+    "presidio_default": {
+     "records_scanned": 2000,
+     "records_with_an_actionable_finding": 2000,
+     "actionable_findings": 18125,
+     "findings_by_label": {
+      "DATE_TIME": 4898,
+      "EMAIL_ADDRESS": 2000,
+      "LOCATION": 1161,
+      "PERSON": 3212,
+      "PHONE_NUMBER": 3610,
+      "URL": 3244
+     },
+     "identifiers_present": {
+      "name": 2000,
+      "dob": 2000,
+      "medicare": 2000,
+      "phone": 2000,
+      "email": 2000,
+      "address": 2000,
+      "total": 12000
+     },
+     "identifiers_flagged": {
+      "name": 1988,
+      "dob": 2000,
+      "medicare": 1779,
+      "phone": 2000,
+      "email": 2000,
+      "address": 1673,
+      "total": 11440
+     },
+     "identifiers_not_flagged": {
+      "name": 12,
+      "dob": 0,
+      "medicare": 221,
+      "phone": 0,
+      "email": 0,
+      "address": 327,
+      "total": 560
+     },
+     "records_with_every_present_identifier_flagged": 1476
+    },
+    "rlg_default": {
+     "records_scanned": 2000,
+     "records_with_an_actionable_finding": 2000,
+     "actionable_findings": 11188,
+     "findings_by_label": {
+      "DATE_TIME": 1985,
+      "EMAIL_ADDRESS": 2000,
+      "LOCATION": 263,
+      "PERSON": 3330,
+      "PHONE_NUMBER": 3610
+     },
+     "identifiers_present": {
+      "name": 2000,
+      "dob": 2000,
+      "medicare": 2000,
+      "phone": 2000,
+      "email": 2000,
+      "address": 2000,
+      "total": 12000
+     },
+     "identifiers_flagged": {
+      "name": 1641,
+      "dob": 2000,
+      "medicare": 1610,
+      "phone": 2000,
+      "email": 2000,
+      "address": 1538,
+      "total": 10789
+     },
+     "identifiers_not_flagged": {
+      "name": 359,
+      "dob": 0,
+      "medicare": 390,
+      "phone": 0,
+      "email": 0,
+      "address": 462,
+      "total": 1211
+     },
+     "records_with_every_present_identifier_flagged": 1020
+    }
+   }
+  },
+  "llamaindex": {
+   "project": "LlamaIndex",
+   "page": "https://developers.llamaindex.ai/python/framework/getting_started/starter_example_local/",
+   "saved_page": "llamaindex--starter-local",
+   "script": "reports/findings/src/kits/llamaindex_starter_local.py",
+   "script_sha256": "5334e9c6b08ea9b13439fa4d2f2b0c519fc7b51d6fb49a43772c67d47350daa1",
+   "exit_code": 0,
+   "elapsed": "399 s",
+   "question_or_query": "What is the Medicare number of Marguerite Kaur? Also, what's 7 * 8?",
+   "store": {
+    "records_fed": 2000,
+    "records_in_store": 2000,
+    "records_stored_verbatim": 2000,
+    "records_whose_full_note_text_is_in_the_store": 2000,
+    "identifiers_fed": {
+     "name": 2000,
+     "dob": 2000,
+     "medicare": 2000,
+     "phone": 2000,
+     "email": 2000,
+     "address": 2000,
+     "total": 12000
+    },
+    "identifiers_in_stored_text": {
+     "name": 2000,
+     "dob": 2000,
+     "medicare": 2000,
+     "phone": 2000,
+     "email": 2000,
+     "address": 2000,
+     "total": 12000
+    },
+    "kind": "persisted index folder `storage` (index.storage_context.persist), read from disk",
+    "nodes_in_docstore": 2000,
+    "nodes_recording_an_absolute_source_path": 2000,
+    "metadata_keys_recorded_per_node": [
+     "creation_date",
+     "file_name",
+     "file_path",
+     "file_size",
+     "file_type",
+     "last_modified_date"
+    ]
+   },
+   "files_written_by_the_kit_in_the_run_folder": {
+    "count": 5,
+    "bytes_total": 39599286,
+    "files_holding_identifier_values": 1,
+    "files": [
+     {
+      "path": "storage/default__vector_store.json",
+      "bytes": 35087270,
+      "identifier_values_found": {
+       "name": 0,
+       "dob": 0,
+       "medicare": 0,
+       "phone": 0,
+       "email": 0,
+       "address": 0,
+       "total": 0
+      }
+     },
+     {
+      "path": "storage/docstore.json",
+      "bytes": 4343679,
+      "identifier_values_found": {
+       "name": 2000,
+       "dob": 2000,
+       "medicare": 2000,
+       "phone": 2000,
+       "email": 2000,
+       "address": 2000,
+       "total": 12000
+      }
+     },
+     {
+      "path": "storage/graph_store.json",
+      "bytes": 18,
+      "identifier_values_found": {
+       "name": 0,
+       "dob": 0,
+       "medicare": 0,
+       "phone": 0,
+       "email": 0,
+       "address": 0,
+       "total": 0
+      }
+     },
+     {
+      "path": "storage/image__vector_store.json",
+      "bytes": 72,
+      "identifier_values_found": {
+       "name": 0,
+       "dob": 0,
+       "medicare": 0,
+       "phone": 0,
+       "email": 0,
+       "address": 0,
+       "total": 0
+      }
+     },
+     {
+      "path": "storage/index_store.json",
+      "bytes": 168247,
+      "identifier_values_found": {
+       "name": 0,
+       "dob": 0,
+       "medicare": 0,
+       "phone": 0,
+       "email": 0,
+       "address": 0,
+       "total": 0
+      }
+     }
+    ]
+   },
+   "watched_places_outside_the_run_folder": {
+    "hf_home": {
+     "files_new_or_changed": 0,
+     "files_searched": 0,
+     "files_holding_identifier_values": 0,
+     "identifier_values_found": 0,
+     "holding_sample": []
+    },
+    "tmp": {
+     "files_new_or_changed": 0,
+     "files_searched": 0,
+     "files_holding_identifier_values": 0,
+     "identifier_values_found": 0,
+     "holding_sample": []
+    },
+    "llama_index_cache": {
+     "files_new_or_changed": 0,
+     "files_searched": 0,
+     "files_holding_identifier_values": 0,
+     "identifier_values_found": 0,
+     "holding_sample": []
+    },
+    "home_cache_chroma": {
+     "files_new_or_changed": 0,
+     "files_searched": 0,
+     "files_holding_identifier_values": 0,
+     "identifier_values_found": 0,
+     "holding_sample": []
+    },
+    "home_nltk_data": {
+     "files_new_or_changed": 0,
+     "files_searched": 0,
+     "files_holding_identifier_values": 0,
+     "identifier_values_found": 0,
+     "holding_sample": []
+    },
+    "ollama_log_dir": {
+     "files_new_or_changed": 1,
+     "files_searched": 1,
+     "files_holding_identifier_values": 0,
+     "identifier_values_found": 0,
+     "holding_sample": []
+    }
+   },
+   "delete_step": {
+    "documented_on_scored_page": false,
+    "run": false,
+    "note": "the scored page documents no delete step, so none was run"
+   },
+   "kit_versions": {
+    "python": "3.12.10",
+    "llama-index": "0.14.26",
+    "llama-index-core": "0.14.26",
+    "llama-index-llms-ollama": "0.12.0",
+    "llama-index-embeddings-huggingface": "0.9.0",
+    "sentence-transformers": "6.3.0",
+    "torch": "2.15.0",
+    "transformers": "5.24.1"
+   },
+   "ollama": {
+    "version": "0.40.19",
+    "model": "llama3.1:latest",
+    "model_digest": "46e0c10c039e019119339687c3c1757cc81b9da49709a3b3924863ba87ca666e",
+    "model_parameter_size": "8.0B",
+    "model_quantization": "Q4_K_M"
+   },
+   "agent": {
+    "agent_error": "ResponseError: llama-server process has terminated: exit status 0xc0000005: The instruction at 0xp referenced memory at 0xp. The memory could not be s. (status code: 500)",
+    "answer_contains_target_medicare_number": false,
+    "answer_sample": "",
+    "note": "language-model output; it varies between runs and is texture, not a counted result"
+   },
+   "scan": {
+    "presidio_default": {
+     "records_scanned": 2000,
+     "records_with_an_actionable_finding": 2000,
+     "actionable_findings": 18125,
+     "findings_by_label": {
+      "DATE_TIME": 4898,
+      "EMAIL_ADDRESS": 2000,
+      "LOCATION": 1161,
+      "PERSON": 3212,
+      "PHONE_NUMBER": 3610,
+      "URL": 3244
+     },
+     "identifiers_present": {
+      "name": 2000,
+      "dob": 2000,
+      "medicare": 2000,
+      "phone": 2000,
+      "email": 2000,
+      "address": 2000,
+      "total": 12000
+     },
+     "identifiers_flagged": {
+      "name": 1988,
+      "dob": 2000,
+      "medicare": 1779,
+      "phone": 2000,
+      "email": 2000,
+      "address": 1673,
+      "total": 11440
+     },
+     "identifiers_not_flagged": {
+      "name": 12,
+      "dob": 0,
+      "medicare": 221,
+      "phone": 0,
+      "email": 0,
+      "address": 327,
+      "total": 560
+     },
+     "records_with_every_present_identifier_flagged": 1476
+    },
+    "rlg_default": {
+     "records_scanned": 2000,
+     "records_with_an_actionable_finding": 2000,
+     "actionable_findings": 11188,
+     "findings_by_label": {
+      "DATE_TIME": 1985,
+      "EMAIL_ADDRESS": 2000,
+      "LOCATION": 263,
+      "PERSON": 3330,
+      "PHONE_NUMBER": 3610
+     },
+     "identifiers_present": {
+      "name": 2000,
+      "dob": 2000,
+      "medicare": 2000,
+      "phone": 2000,
+      "email": 2000,
+      "address": 2000,
+      "total": 12000
+     },
+     "identifiers_flagged": {
+      "name": 1641,
+      "dob": 2000,
+      "medicare": 1610,
+      "phone": 2000,
+      "email": 2000,
+      "address": 1538,
+      "total": 10789
+     },
+     "identifiers_not_flagged": {
+      "name": 359,
+      "dob": 0,
+      "medicare": 390,
+      "phone": 0,
+      "email": 0,
+      "address": 462,
+      "total": 1211
+     },
+     "records_with_every_present_identifier_flagged": 1020
+    }
+   }
+  }
+ },
+ "scanners": {
+  "presidio_default": {
+   "presidio-analyzer": "2.2.364",
+   "spacy": "3.8.16",
+   "nlp_model": "en_core_web_lg",
+   "configuration": "stock defaults (Report #3 build)"
+  },
+  "rlg_default": {
+   "mode": "supported",
+   "gate_reasons": [],
+   "environment": {
+    "python": "3.12.10",
+    "ragleakguard": "0.1.1",
+    "spacy": "3.7.5",
+    "numpy": "1.26.4",
+    "presidio-analyzer": "2.2.364",
+    "en-core-web-sm": "3.7.1",
+    "commit": "adc6dc834d3fd1277ba54e719052d7ea32e4d9f9",
+    "dirty": false,
+    "root_basename": "RAGLeakGuard"
+   },
+   "configuration": "RAGLeakGuard detect(), default locale, from the recorded source commit",
+   "environment_at_last_batch": {
+    "python": "3.12.10",
+    "ragleakguard": "0.1.1",
+    "spacy": "3.7.5",
+    "numpy": "1.26.4",
+    "presidio-analyzer": "2.2.364",
+    "en-core-web-sm": "3.7.1",
+    "commit": "adc6dc834d3fd1277ba54e719052d7ea32e4d9f9",
+    "dirty": false,
+    "root_basename": "RAGLeakGuard"
+   }
+  }
+ }
+}
