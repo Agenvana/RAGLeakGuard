@@ -1,0 +1,858 @@
+{
+ "artifact": "kitaudit-2026-11",
+ "issue": "2026-11",
+ "selection": {
+  "pool": "the 20 projects recorded in the private planning record on 2026-11-29, before any page was opened",
+  "rule": "drop a project whose repository GitHub marks archived; rank the rest inside each group by GitHub stars (GitHub API, read 2026-11-29 10:17 UTC); take the top three per group plus the one app template; Pinecone added by the author outside the ranking",
+  "pool_size": 20,
+  "kits_selected": 14,
+  "kits_by_rank": 13,
+  "kits_added_outside_the_ranking": 1,
+  "dropped_archived": [
+   "AutoGen (microsoft/autogen)",
+   "Flowise (FlowiseAI/Flowise)"
+  ],
+  "below_the_cut": [
+   "OpenAI Agents SDK",
+   "Haystack",
+   "Weaviate",
+   "Botpress"
+  ],
+  "github_stars_of_pool_projects_not_scored": {
+   "OpenAI Agents SDK": 30925,
+   "Haystack": 27128,
+   "AutoGen": 61965,
+   "Weaviate": 16971,
+   "Botpress": 15014,
+   "Flowise": 55601
+  },
+  "confirmed_by": "the author, 2026-11-29"
+ },
+ "rules": {
+  "strength": "explicit = the page itself shows the step or states the fact in plain words; weak = a link, a command-table row, a schema line, or a sentence from which the reader has to infer it. Both count for the kit.",
+  "question_3_strength_rule": "explicit = the page says in words whether stored content outlives the program run (Chroma: lost when the program terminates; CrewAI: a temporary folder removed when the process exits). A sentence that names where the data is put (a directory, a disk, a database) and leaves the lifetime to the reader is weak (LangChain, LlamaIndex, Qdrant, Langflow, Mem0, Letta).",
+  "question_4_rule": "One rule for all 14 kits (fixed in the fold of 2026-11-30; review round 1 finding 2 found three readings). 'stated yes' = the scored page says that logs, traces, run history or telemetry are kept or sent somewhere by the kit or its platform, apart from the content store the page has the builder fill. Strength: explicit = the page says in plain words that this is on by default, or the page's own steps switch it on; weak = the page refers to such logs or history as something that exists (to check, to fetch, a file that is set up) without saying it is on by default or what it records. Not counted, and kept as related lines: output printed to the terminal; a suggestion that the builder keep logs of their own; a field named 'logs' in a sample response; the kit's own memory or conversation store; events handed to a listener the builder writes; sample text that happens to contain the word. A weak 'yes' is never worded as 'the page states logging is on by default'; only an explicit one may be."
+ },
+ "summary": {
+  "kits_audited": 14,
+  "per_question": {
+   "q1_screen": {
+    "not mentioned": 14,
+    "stated no": 0,
+    "stated yes": 0
+   },
+   "q2_delete": {
+    "not mentioned": 8,
+    "stated no": 0,
+    "stated yes": 6
+   },
+   "q3_retention": {
+    "not mentioned": 6,
+    "stated no": 0,
+    "stated yes": 8
+   },
+   "q4_logging": {
+    "not mentioned": 10,
+    "stated no": 0,
+    "stated yes": 4
+   },
+   "q5_inventory": {
+    "not mentioned": 6,
+    "stated no": 0,
+    "stated yes": 8
+   }
+  },
+  "addressed_per_question": {
+   "q1_screen": 0,
+   "q2_delete": 6,
+   "q3_retention": 8,
+   "q4_logging": 4,
+   "q5_inventory": 8
+  },
+  "kits_addressing_zero_questions": 2,
+  "kits_addressing_all_five": 0,
+  "questions_addressed_distribution": {
+   "0": 2,
+   "1": 4,
+   "2": 3,
+   "3": 4,
+   "4": 1,
+   "5": 0
+  },
+  "kit_question_cells": 70,
+  "cells_not_mentioned": 44,
+  "cells_stated_yes": 26,
+  "cells_stated_no": 0,
+  "stated_explicitly_per_question": {
+   "q1_screen": 0,
+   "q2_delete": 1,
+   "q3_retention": 2,
+   "q4_logging": 1,
+   "q5_inventory": 4
+  },
+  "stated_weakly_per_question": {
+   "q1_screen": 0,
+   "q2_delete": 5,
+   "q3_retention": 6,
+   "q4_logging": 3,
+   "q5_inventory": 4
+  },
+  "delete_step_kinds": {
+   "whole-store cleanup": 1,
+   "link only": 3,
+   "one command": 1,
+   "schema only": 1
+  },
+  "delete_scope_stated_in_words_on_the_scored_page": 1,
+  "delete_scope_implied_by_a_schema_line_only": 1,
+  "delete_step_with_scope_neither_stated_nor_implied": 4,
+  "retention_period_stated": 0,
+  "logs_or_traces_stated_as_kept_or_sent": 4,
+  "logs_or_traces_stated_on_by_default_or_switched_on_by_the_page": 1,
+  "kits_mentioning_neither_screening_nor_delete": 8,
+  "quotes_recorded": 48,
+  "related_lines_recorded_not_counted": 18,
+  "most_questions_addressed_by_one_kit": 4,
+  "cells_changed_in_the_fold_of_2026_11_30": 3,
+  "pages_saved_not_scored": 10,
+  "kits_scored_on_two_pages": 7,
+  "yes_cells_resting_on_the_second_scored_page_only": 7,
+  "texture_lines_recorded": 42,
+  "linked_pages_read": 2,
+  "pages_scored": 21,
+  "cells_changed_at_the_adjudication_of_2026_11_29": 6,
+  "cells_whose_final_answer_differs_from_the_first_pass": 5
+ },
+ "by_group": {
+  "agent framework": {
+   "kits": 3,
+   "q1_screen": {
+    "not mentioned": 3,
+    "stated no": 0,
+    "stated yes": 0
+   },
+   "q2_delete": {
+    "not mentioned": 2,
+    "stated no": 0,
+    "stated yes": 1
+   },
+   "q3_retention": {
+    "not mentioned": 0,
+    "stated no": 0,
+    "stated yes": 3
+   },
+   "q4_logging": {
+    "not mentioned": 1,
+    "stated no": 0,
+    "stated yes": 2
+   },
+   "q5_inventory": {
+    "not mentioned": 1,
+    "stated no": 0,
+    "stated yes": 2
+   }
+  },
+  "vector store": {
+   "kits": 4,
+   "q1_screen": {
+    "not mentioned": 4,
+    "stated no": 0,
+    "stated yes": 0
+   },
+   "q2_delete": {
+    "not mentioned": 3,
+    "stated no": 0,
+    "stated yes": 1
+   },
+   "q3_retention": {
+    "not mentioned": 2,
+    "stated no": 0,
+    "stated yes": 2
+   },
+   "q4_logging": {
+    "not mentioned": 4,
+    "stated no": 0,
+    "stated yes": 0
+   },
+   "q5_inventory": {
+    "not mentioned": 1,
+    "stated no": 0,
+    "stated yes": 3
+   }
+  },
+  "no-code builder": {
+   "kits": 3,
+   "q1_screen": {
+    "not mentioned": 3,
+    "stated no": 0,
+    "stated yes": 0
+   },
+   "q2_delete": {
+    "not mentioned": 2,
+    "stated no": 0,
+    "stated yes": 1
+   },
+   "q3_retention": {
+    "not mentioned": 2,
+    "stated no": 0,
+    "stated yes": 1
+   },
+   "q4_logging": {
+    "not mentioned": 2,
+    "stated no": 0,
+    "stated yes": 1
+   },
+   "q5_inventory": {
+    "not mentioned": 2,
+    "stated no": 0,
+    "stated yes": 1
+   }
+  },
+  "memory layer": {
+   "kits": 3,
+   "q1_screen": {
+    "not mentioned": 3,
+    "stated no": 0,
+    "stated yes": 0
+   },
+   "q2_delete": {
+    "not mentioned": 1,
+    "stated no": 0,
+    "stated yes": 2
+   },
+   "q3_retention": {
+    "not mentioned": 1,
+    "stated no": 0,
+    "stated yes": 2
+   },
+   "q4_logging": {
+    "not mentioned": 2,
+    "stated no": 0,
+    "stated yes": 1
+   },
+   "q5_inventory": {
+    "not mentioned": 2,
+    "stated no": 0,
+    "stated yes": 1
+   }
+  },
+  "app template": {
+   "kits": 1,
+   "q1_screen": {
+    "not mentioned": 1,
+    "stated no": 0,
+    "stated yes": 0
+   },
+   "q2_delete": {
+    "not mentioned": 0,
+    "stated no": 0,
+    "stated yes": 1
+   },
+   "q3_retention": {
+    "not mentioned": 1,
+    "stated no": 0,
+    "stated yes": 0
+   },
+   "q4_logging": {
+    "not mentioned": 1,
+    "stated no": 0,
+    "stated yes": 0
+   },
+   "q5_inventory": {
+    "not mentioned": 0,
+    "stated no": 0,
+    "stated yes": 1
+   }
+  }
+ },
+ "kits": [
+  {
+   "id": "langchain",
+   "group": "agent framework",
+   "project": "LangChain",
+   "pages_scored": [
+    {
+     "page": "langchain--quickstart",
+     "url": "https://docs.langchain.com/oss/python/langchain/quickstart",
+     "requested_url": "https://docs.langchain.com/oss/python/langchain/quickstart",
+     "accessed_utc": "2026-11-29T10:21:08Z",
+     "sha256_text": "e3876b3b46f7992e51805206bbcb46c11eadb325f8f457c1b2bd1bfd5b208524",
+     "method": "http-get"
+    }
+   ],
+   "answers": {
+    "q1_screen": "not mentioned",
+    "q2_delete": "not mentioned",
+    "q3_retention": "stated yes",
+    "q4_logging": "stated yes",
+    "q5_inventory": "stated yes"
+   },
+   "keyword_hit_lines": {
+    "q1_screen": 0,
+    "q2_delete": 1,
+    "q3_retention": 2,
+    "q4_logging": 13,
+    "q5_inventory": 35
+   },
+   "questions_addressed": 3,
+   "strength": {
+    "q1_screen": null,
+    "q2_delete": null,
+    "q3_retention": "weak",
+    "q4_logging": "explicit",
+    "q5_inventory": "weak"
+   },
+   "github_stars_2026_11_29": 150132
+  },
+  {
+   "id": "crewai",
+   "group": "agent framework",
+   "project": "CrewAI",
+   "pages_scored": [
+    {
+     "page": "crewai--quickstart",
+     "url": "https://docs.crewai.com/v1.15.45/en/quickstart",
+     "requested_url": "https://docs.crewai.com/en/quickstart",
+     "accessed_utc": "2026-11-29T10:21:16Z",
+     "sha256_text": "5121964992014412baaceea65e6650711724d3836df46b1d270c214a8d5d53e3",
+     "method": "http-get"
+    },
+    {
+     "page": "crewai--knowledge",
+     "url": "https://docs.crewai.com/v1.15.45/en/concepts/knowledge",
+     "requested_url": "https://docs.crewai.com/en/concepts/knowledge",
+     "accessed_utc": "2026-11-29T10:22:48Z",
+     "sha256_text": "133030a952815bd6fc07bb930392ff741fadbaa5c18effa3aeeceae905d9b5f5",
+     "method": "http-get"
+    }
+   ],
+   "answers": {
+    "q1_screen": "not mentioned",
+    "q2_delete": "stated yes",
+    "q3_retention": "stated yes",
+    "q4_logging": "stated yes",
+    "q5_inventory": "stated yes"
+   },
+   "keyword_hit_lines": {
+    "q1_screen": 2,
+    "q2_delete": 20,
+    "q3_retention": 4,
+    "q4_logging": 10,
+    "q5_inventory": 16
+   },
+   "questions_addressed": 4,
+   "strength": {
+    "q1_screen": null,
+    "q2_delete": "explicit",
+    "q3_retention": "explicit",
+    "q4_logging": "weak",
+    "q5_inventory": "explicit"
+   },
+   "github_stars_2026_11_29": 61353
+  },
+  {
+   "id": "llamaindex",
+   "group": "agent framework",
+   "project": "LlamaIndex",
+   "pages_scored": [
+    {
+     "page": "llamaindex--starter",
+     "url": "https://developers.llamaindex.ai/python/framework/getting_started/starter_example/",
+     "requested_url": "https://developers.llamaindex.ai/python/framework/getting_started/starter_example/",
+     "accessed_utc": "2026-11-29T10:21:18Z",
+     "sha256_text": "426b6a7f04636c715a1ff3e43eeb524e05aee64aafd0fb7fa364d915c8c4e2bb",
+     "method": "http-get"
+    },
+    {
+     "page": "llamaindex--starter-local",
+     "url": "https://developers.llamaindex.ai/python/framework/getting_started/starter_example_local/",
+     "requested_url": "https://developers.llamaindex.ai/python/framework/getting_started/starter_example_local/",
+     "accessed_utc": "2026-11-29T10:21:20Z",
+     "sha256_text": "71218889b8a5c91564c227de1b6438d929cc49b34bc05b0ed2739fb3300d384e",
+     "method": "http-get"
+    }
+   ],
+   "answers": {
+    "q1_screen": "not mentioned",
+    "q2_delete": "not mentioned",
+    "q3_retention": "stated yes",
+    "q4_logging": "not mentioned",
+    "q5_inventory": "not mentioned"
+   },
+   "keyword_hit_lines": {
+    "q1_screen": 2,
+    "q2_delete": 0,
+    "q3_retention": 6,
+    "q4_logging": 4,
+    "q5_inventory": 6
+   },
+   "questions_addressed": 1,
+   "strength": {
+    "q1_screen": null,
+    "q2_delete": null,
+    "q3_retention": "weak",
+    "q4_logging": null,
+    "q5_inventory": null
+   },
+   "github_stars_2026_11_29": 53060
+  },
+  {
+   "id": "qdrant",
+   "group": "vector store",
+   "project": "Qdrant",
+   "pages_scored": [
+    {
+     "page": "qdrant--quickstart",
+     "url": "https://qdrant.tech/documentation/quickstart/",
+     "requested_url": "https://qdrant.tech/documentation/quickstart/",
+     "accessed_utc": "2026-11-29T10:21:28Z",
+     "sha256_text": "451d43921c1e355231644fbaab768bb645a67a5c7926a534862b7163b0bf83e9",
+     "method": "http-get"
+    }
+   ],
+   "answers": {
+    "q1_screen": "not mentioned",
+    "q2_delete": "not mentioned",
+    "q3_retention": "stated yes",
+    "q4_logging": "not mentioned",
+    "q5_inventory": "stated yes"
+   },
+   "keyword_hit_lines": {
+    "q1_screen": 2,
+    "q2_delete": 0,
+    "q3_retention": 0,
+    "q4_logging": 1,
+    "q5_inventory": 15
+   },
+   "questions_addressed": 2,
+   "strength": {
+    "q1_screen": null,
+    "q2_delete": null,
+    "q3_retention": "weak",
+    "q4_logging": null,
+    "q5_inventory": "weak"
+   },
+   "github_stars_2026_11_29": 35757
+  },
+  {
+   "id": "chroma",
+   "group": "vector store",
+   "project": "Chroma",
+   "pages_scored": [
+    {
+     "page": "chroma--getting-started",
+     "url": "https://docs.trychroma.com/docs/overview/getting-started",
+     "requested_url": "https://docs.trychroma.com/docs/overview/getting-started",
+     "accessed_utc": "2026-11-29T10:21:26Z",
+     "sha256_text": "8d0450ec77b1111fb5312e10fff511e0b59d8560d21ca0988818b8a6055bbe71",
+     "method": "http-get"
+    }
+   ],
+   "answers": {
+    "q1_screen": "not mentioned",
+    "q2_delete": "not mentioned",
+    "q3_retention": "stated yes",
+    "q4_logging": "not mentioned",
+    "q5_inventory": "not mentioned"
+   },
+   "keyword_hit_lines": {
+    "q1_screen": 0,
+    "q2_delete": 4,
+    "q3_retention": 2,
+    "q4_logging": 2,
+    "q5_inventory": 8
+   },
+   "questions_addressed": 1,
+   "strength": {
+    "q1_screen": null,
+    "q2_delete": null,
+    "q3_retention": "explicit",
+    "q4_logging": null,
+    "q5_inventory": null
+   },
+   "github_stars_2026_11_29": 29803
+  },
+  {
+   "id": "supabase",
+   "group": "vector store",
+   "project": "Supabase (pgvector)",
+   "pages_scored": [
+    {
+     "page": "supabase--vector-columns",
+     "url": "https://supabase.com/docs/guides/ai/vector-columns",
+     "requested_url": "https://supabase.com/docs/guides/ai/vector-columns",
+     "accessed_utc": "2026-11-29T10:21:30Z",
+     "sha256_text": "630a394465b1417790b72caf8ccdf9c54d2504c8340696b30308953617e39330",
+     "method": "http-get"
+    },
+    {
+     "page": "supabase--quickstart-hello-world",
+     "url": "https://supabase.com/docs/guides/ai/quickstarts/hello-world",
+     "requested_url": "https://supabase.com/docs/guides/ai/quickstarts/hello-world",
+     "accessed_utc": "2026-11-29T10:51:00Z",
+     "sha256_text": "4c569de359e819df973dd696ba0e59676bb3a10b6b4bbba34436b626f381eaa1",
+     "method": "http-get"
+    }
+   ],
+   "answers": {
+    "q1_screen": "not mentioned",
+    "q2_delete": "not mentioned",
+    "q3_retention": "not mentioned",
+    "q4_logging": "not mentioned",
+    "q5_inventory": "stated yes"
+   },
+   "keyword_hit_lines": {
+    "q1_screen": 0,
+    "q2_delete": 4,
+    "q3_retention": 0,
+    "q4_logging": 0,
+    "q5_inventory": 14
+   },
+   "questions_addressed": 1,
+   "strength": {
+    "q1_screen": null,
+    "q2_delete": null,
+    "q3_retention": null,
+    "q4_logging": null,
+    "q5_inventory": "explicit"
+   },
+   "github_stars_2026_11_29": 23859
+  },
+  {
+   "id": "pinecone",
+   "group": "vector store",
+   "project": "Pinecone",
+   "pages_scored": [
+    {
+     "page": "pinecone--quickstart",
+     "url": "https://docs.pinecone.io/guides/get-started/quickstart",
+     "requested_url": "https://docs.pinecone.io/guides/get-started/quickstart",
+     "accessed_utc": "2026-11-29T10:21:33Z",
+     "sha256_text": "4ca3f4910d822b911dea96cc2796cbd00005f36c5844a35e918a70f0c99329a1",
+     "method": "http-get"
+    }
+   ],
+   "answers": {
+    "q1_screen": "not mentioned",
+    "q2_delete": "stated yes",
+    "q3_retention": "not mentioned",
+    "q4_logging": "not mentioned",
+    "q5_inventory": "stated yes"
+   },
+   "keyword_hit_lines": {
+    "q1_screen": 4,
+    "q2_delete": 5,
+    "q3_retention": 0,
+    "q4_logging": 15,
+    "q5_inventory": 6
+   },
+   "questions_addressed": 2,
+   "strength": {
+    "q1_screen": null,
+    "q2_delete": "weak",
+    "q3_retention": null,
+    "q4_logging": null,
+    "q5_inventory": "weak"
+   },
+   "github_stars_2026_11_29": null
+  },
+  {
+   "id": "n8n",
+   "group": "no-code builder",
+   "project": "n8n",
+   "pages_scored": [
+    {
+     "page": "n8n--rag",
+     "url": "https://docs.n8n.io/build/integrate-ai/understand-ai-components/retrieve-relevant-context",
+     "requested_url": "https://docs.n8n.io/advanced-ai/rag-in-n8n/",
+     "accessed_utc": "2026-11-29T10:21:46Z",
+     "sha256_text": "fcf2dee25f074e47f196fa3a14435e5f31aa56e03ddc4f74229797c85895eef1",
+     "method": "http-get"
+    },
+    {
+     "page": "n8n--rag-starter-template",
+     "url": "https://n8n.io/workflows/5010-rag-starter-template-using-simple-vector-stores-form-trigger-and-openai",
+     "requested_url": "https://n8n.io/workflows/5010-rag-starter-template-using-simple-vector-stores-form-trigger-and-openai",
+     "accessed_utc": "2026-11-29T10:22:54Z",
+     "sha256_text": "208468524b3587076d6a7d278929fdf87c53574587e0fcd2067b3dfb12545c9e",
+     "method": "http-get"
+    }
+   ],
+   "answers": {
+    "q1_screen": "not mentioned",
+    "q2_delete": "not mentioned",
+    "q3_retention": "not mentioned",
+    "q4_logging": "not mentioned",
+    "q5_inventory": "not mentioned"
+   },
+   "keyword_hit_lines": {
+    "q1_screen": 0,
+    "q2_delete": 0,
+    "q3_retention": 0,
+    "q4_logging": 0,
+    "q5_inventory": 1
+   },
+   "questions_addressed": 0,
+   "strength": {
+    "q1_screen": null,
+    "q2_delete": null,
+    "q3_retention": null,
+    "q4_logging": null,
+    "q5_inventory": null
+   },
+   "github_stars_2026_11_29": 212426
+  },
+  {
+   "id": "dify",
+   "group": "no-code builder",
+   "project": "Dify",
+   "pages_scored": [
+    {
+     "page": "dify--quick-start",
+     "url": "https://docs.dify.ai/en/quick-start",
+     "requested_url": "https://docs.dify.ai/en/use-dify/getting-started/quick-start",
+     "accessed_utc": "2026-11-29T10:21:49Z",
+     "sha256_text": "39ff86379b5d38d63f31938ba4917b0271d523cf7ecd0845f2f59ba13f90362c",
+     "method": "http-get"
+    },
+    {
+     "page": "dify--knowledge-readme",
+     "url": "https://docs.dify.ai/en/cloud/use-dify/knowledge/readme",
+     "requested_url": "https://docs.dify.ai/en/use-dify/knowledge/readme",
+     "accessed_utc": "2026-11-29T10:22:57Z",
+     "sha256_text": "a416769c87a9922e2c252dcf04e8c3ad7670a74eb91b8d8d961264514b6e31ff",
+     "method": "http-get"
+    }
+   ],
+   "answers": {
+    "q1_screen": "not mentioned",
+    "q2_delete": "stated yes",
+    "q3_retention": "not mentioned",
+    "q4_logging": "stated yes",
+    "q5_inventory": "stated yes"
+   },
+   "keyword_hit_lines": {
+    "q1_screen": 0,
+    "q2_delete": 2,
+    "q3_retention": 0,
+    "q4_logging": 1,
+    "q5_inventory": 13
+   },
+   "questions_addressed": 3,
+   "strength": {
+    "q1_screen": null,
+    "q2_delete": "weak",
+    "q3_retention": null,
+    "q4_logging": "weak",
+    "q5_inventory": "weak"
+   },
+   "github_stars_2026_11_29": 162089
+  },
+  {
+   "id": "langflow",
+   "group": "no-code builder",
+   "project": "Langflow",
+   "pages_scored": [
+    {
+     "page": "langflow--quickstart",
+     "url": "https://docs.langflow.org/get-started-quickstart",
+     "requested_url": "https://docs.langflow.org/get-started-quickstart",
+     "accessed_utc": "2026-11-29T10:21:51Z",
+     "sha256_text": "1a04007567750050dfce2525bd13b4e0a37cd63bbbf9e8e92993cc5dd00803ef",
+     "method": "http-get"
+    },
+    {
+     "page": "langflow--chat-with-rag",
+     "url": "https://docs.langflow.org/chat-with-rag",
+     "requested_url": "https://docs.langflow.org/chat-with-rag",
+     "accessed_utc": "2026-11-29T10:49:11Z",
+     "sha256_text": "4a930bf434a2302cb67f2428ac73f27483d3d37aaa43e2091bb072cda4c26e77",
+     "method": "http-get"
+    }
+   ],
+   "answers": {
+    "q1_screen": "not mentioned",
+    "q2_delete": "not mentioned",
+    "q3_retention": "stated yes",
+    "q4_logging": "not mentioned",
+    "q5_inventory": "not mentioned"
+   },
+   "keyword_hit_lines": {
+    "q1_screen": 1,
+    "q2_delete": 0,
+    "q3_retention": 5,
+    "q4_logging": 12,
+    "q5_inventory": 4
+   },
+   "questions_addressed": 1,
+   "strength": {
+    "q1_screen": null,
+    "q2_delete": null,
+    "q3_retention": "weak",
+    "q4_logging": null,
+    "q5_inventory": null
+   },
+   "github_stars_2026_11_29": 157014
+  },
+  {
+   "id": "mem0",
+   "group": "memory layer",
+   "project": "Mem0",
+   "pages_scored": [
+    {
+     "page": "mem0--quickstart",
+     "url": "https://docs.mem0.ai/platform/quickstart",
+     "requested_url": "https://docs.mem0.ai/quickstart",
+     "accessed_utc": "2026-11-29T10:21:58Z",
+     "sha256_text": "d74b1f5d39a42af338d2ee10b86f7275c183574f7d09c65e57b89b08440a7f4a",
+     "method": "http-get"
+    },
+    {
+     "page": "mem0--oss-python-quickstart",
+     "url": "https://docs.mem0.ai/open-source/python-quickstart",
+     "requested_url": "https://docs.mem0.ai/open-source/python-quickstart",
+     "accessed_utc": "2026-11-29T10:22:00Z",
+     "sha256_text": "8b8e5f3a7e7c02812fff8833d76c30fe711f0152da6521c1488c63fb93699014",
+     "method": "http-get"
+    }
+   ],
+   "answers": {
+    "q1_screen": "not mentioned",
+    "q2_delete": "stated yes",
+    "q3_retention": "stated yes",
+    "q4_logging": "stated yes",
+    "q5_inventory": "not mentioned"
+   },
+   "keyword_hit_lines": {
+    "q1_screen": 1,
+    "q2_delete": 1,
+    "q3_retention": 2,
+    "q4_logging": 2,
+    "q5_inventory": 6
+   },
+   "questions_addressed": 3,
+   "strength": {
+    "q1_screen": null,
+    "q2_delete": "weak",
+    "q3_retention": "weak",
+    "q4_logging": "weak",
+    "q5_inventory": null
+   },
+   "github_stars_2026_11_29": 69613
+  },
+  {
+   "id": "letta",
+   "group": "memory layer",
+   "project": "Letta",
+   "pages_scored": [
+    {
+     "page": "letta--quickstart",
+     "url": "https://docs.letta.com/quickstart",
+     "requested_url": "https://docs.letta.com/quickstart",
+     "accessed_utc": "2026-11-29T10:22:01Z",
+     "sha256_text": "821b63631f415ecae73b165cb47df1f5b19b4d90d5a52e187dba9751ec5af233",
+     "method": "http-get"
+    }
+   ],
+   "answers": {
+    "q1_screen": "not mentioned",
+    "q2_delete": "stated yes",
+    "q3_retention": "stated yes",
+    "q4_logging": "not mentioned",
+    "q5_inventory": "stated yes"
+   },
+   "keyword_hit_lines": {
+    "q1_screen": 0,
+    "q2_delete": 2,
+    "q3_retention": 0,
+    "q4_logging": 0,
+    "q5_inventory": 11
+   },
+   "questions_addressed": 3,
+   "strength": {
+    "q1_screen": null,
+    "q2_delete": "weak",
+    "q3_retention": "weak",
+    "q4_logging": null,
+    "q5_inventory": "explicit"
+   },
+   "github_stars_2026_11_29": 25580
+  },
+  {
+   "id": "zep",
+   "group": "memory layer",
+   "project": "Zep",
+   "pages_scored": [
+    {
+     "page": "zep--quickstart",
+     "url": "https://help.getzep.com/quick-start-guide",
+     "requested_url": "https://help.getzep.com/quickstart",
+     "accessed_utc": "2026-11-29T10:22:05Z",
+     "sha256_text": "d1ca3228ad37c99a799e9d95ecf14ea73d6d47aac3c65b90ef3fb81f70c366a4",
+     "method": "http-get"
+    }
+   ],
+   "answers": {
+    "q1_screen": "not mentioned",
+    "q2_delete": "not mentioned",
+    "q3_retention": "not mentioned",
+    "q4_logging": "not mentioned",
+    "q5_inventory": "not mentioned"
+   },
+   "keyword_hit_lines": {
+    "q1_screen": 5,
+    "q2_delete": 0,
+    "q3_retention": 2,
+    "q4_logging": 4,
+    "q5_inventory": 7
+   },
+   "questions_addressed": 0,
+   "strength": {
+    "q1_screen": null,
+    "q2_delete": null,
+    "q3_retention": null,
+    "q4_logging": null,
+    "q5_inventory": null
+   },
+   "github_stars_2026_11_29": 5026
+  },
+  {
+   "id": "vercel-ai-sdk",
+   "group": "app template",
+   "project": "Vercel AI SDK retrieval guide",
+   "pages_scored": [
+    {
+     "page": "vercel-ai-sdk--rag-chatbot",
+     "url": "https://ai-sdk.dev/cookbook/guides/rag-chatbot",
+     "requested_url": "https://ai-sdk.dev/cookbook/guides/rag-chatbot",
+     "accessed_utc": "2026-11-29T10:22:08Z",
+     "sha256_text": "eed7d00ee814d460c53ff75b87f04f1b27aaba44141ec2f513a0c63359847729",
+     "method": "http-get"
+    }
+   ],
+   "answers": {
+    "q1_screen": "not mentioned",
+    "q2_delete": "stated yes",
+    "q3_retention": "not mentioned",
+    "q4_logging": "not mentioned",
+    "q5_inventory": "stated yes"
+   },
+   "keyword_hit_lines": {
+    "q1_screen": 1,
+    "q2_delete": 2,
+    "q3_retention": 0,
+    "q4_logging": 1,
+    "q5_inventory": 36
+   },
+   "questions_addressed": 2,
+   "strength": {
+    "q1_screen": null,
+    "q2_delete": "weak",
+    "q3_retention": null,
+    "q4_logging": null,
+    "q5_inventory": "explicit"
+   },
+   "github_stars_2026_11_29": 28279
+  }
+ ]
+}
