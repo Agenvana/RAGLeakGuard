@@ -1,0 +1,1518 @@
+{
+ "issue": "2026-11",
+ "scored_on": "2026-11-29",
+ "status": "First-pass answers by three reader agents from the saved copies; every borderline call adjudicated by the session (2026-11-29); independent review round 1 (2026-11-30) folded the same day: every changed cell carries a `fold_2026_11_30` field, and the note that preceded it is kept as `first_pass_note`. Quotes and related lines machine-checked by kit_audit.py verify.",
+ "selection": {
+  "pool": "the 20 projects recorded in the private planning record on 2026-11-29, before any page was opened",
+  "rule": "drop a project whose repository GitHub marks archived; rank the rest inside each group by GitHub stars (GitHub API, read 2026-11-29 10:17 UTC); take the top three per group plus the one app template; Pinecone added by the author outside the ranking",
+  "pool_size": 20,
+  "kits_selected": 14,
+  "kits_by_rank": 13,
+  "kits_added_outside_the_ranking": 1,
+  "dropped_archived": [
+   "AutoGen (microsoft/autogen)",
+   "Flowise (FlowiseAI/Flowise)"
+  ],
+  "below_the_cut": [
+   "OpenAI Agents SDK",
+   "Haystack",
+   "Weaviate",
+   "Botpress"
+  ],
+  "github_stars_of_pool_projects_not_scored": {
+   "OpenAI Agents SDK": 30925,
+   "Haystack": 27128,
+   "AutoGen": 61965,
+   "Weaviate": 16971,
+   "Botpress": 15014,
+   "Flowise": 55601
+  },
+  "confirmed_by": "the author, 2026-11-29"
+ },
+ "answers_allowed": [
+  "stated yes",
+  "stated no",
+  "not mentioned"
+ ],
+ "strength": "explicit = the page itself shows the step or states the fact in plain words; weak = a link, a command-table row, a schema line, or a sentence from which the reader has to infer it. Both count for the kit.",
+ "question_3_strength_rule": "explicit = the page says in words whether stored content outlives the program run (Chroma: lost when the program terminates; CrewAI: a temporary folder removed when the process exits). A sentence that names where the data is put (a directory, a disk, a database) and leaves the lifetime to the reader is weak (LangChain, LlamaIndex, Qdrant, Langflow, Mem0, Letta).",
+ "question_4_rule": "One rule for all 14 kits (fixed in the fold of 2026-11-30; review round 1 finding 2 found three readings). 'stated yes' = the scored page says that logs, traces, run history or telemetry are kept or sent somewhere by the kit or its platform, apart from the content store the page has the builder fill. Strength: explicit = the page says in plain words that this is on by default, or the page's own steps switch it on; weak = the page refers to such logs or history as something that exists (to check, to fetch, a file that is set up) without saying it is on by default or what it records. Not counted, and kept as related lines: output printed to the terminal; a suggestion that the builder keep logs of their own; a field named 'logs' in a sample response; the kit's own memory or conversation store; events handed to a listener the builder writes; sample text that happens to contain the word. A weak 'yes' is never worded as 'the page states logging is on by default'; only an explicit one may be.",
+ "keyword_nets": {
+  "q1_screen": [
+   "\\bpii\\b",
+   "personal",
+   "sensitive",
+   "redact",
+   "anonymi",
+   "pseudonym",
+   "\\bmask",
+   "scrub",
+   "sanitiz",
+   "sanitis",
+   "privacy",
+   "gdpr",
+   "hipaa",
+   "confidential",
+   "guardrail",
+   "moderation",
+   "secur",
+   "write control",
+   "consent",
+   "complian",
+   "encrypt",
+   "untrusted",
+   "protect"
+  ],
+  "q2_delete": [
+   "delet",
+   "remov",
+   "eras",
+   "purg",
+   "forget",
+   "\\bdrop\\b",
+   "destroy",
+   "clean ?up",
+   "reset",
+   "unlearn"
+  ],
+  "q3_retention": [
+   "retention",
+   "retain",
+   "expir",
+   "\\bttl\\b",
+   "time.to.live",
+   "how long",
+   "persist",
+   "ephemeral",
+   "in.memory",
+   "temporar",
+   "indefinite",
+   "lost when"
+  ],
+  "q4_logging": [
+   "\\blog(s|ging|ged)?\\b",
+   "trac(e|es|ing)\\b",
+   "telemetry",
+   "observab",
+   "analytics",
+   "monitor",
+   "langsmith",
+   "langfuse",
+   "posthog",
+   "opentelemetry",
+   "history"
+  ],
+  "q5_inventory": [
+   "export",
+   "inventory",
+   "\\blist\\b",
+   "\\.get\\(",
+   "\\.peek\\(",
+   "count",
+   "dashboard",
+   "browse",
+   "inspect",
+   "\\bview\\b",
+   "scroll",
+   "get_all",
+   "audit",
+   "download",
+   "studio",
+   "table editor"
+  ]
+ },
+ "keyword_nets_note": "The nets are a search aid for the human read of every 'not mentioned' cell; kit_audit.py tally records the number of matching lines per kit and question. Question 1 was widened on 2026-11-30 (secur, write control, consent, complian, encrypt, untrusted, protect): 12 further lines on the 21 scored pages, read one by one by the folding session; none is about screening personal data before it is stored (two are recorded as related lines on the Zep and Qdrant cells).",
+ "pages_saved_not_scored": [
+  {
+   "page": "langchain--knowledge-base",
+   "reason": "the quick-start already stores what the builder supplies, so the second-page rule did not apply; scoring it would change no cell"
+  },
+  {
+   "page": "langchain--rag",
+   "reason": "the address redirected on 2026-11-29 to LangChain's Deep Agents RAG page (docs.langchain.com/oss/python/deepagents/rag), another product's page"
+  },
+  {
+   "page": "supabase--ai-overview",
+   "reason": "the section's landing page; it stores nothing and prints no steps"
+  },
+  {
+   "page": "openai-agents--quickstart",
+   "reason": "OpenAI Agents SDK: below the cut, not selected"
+  },
+  {
+   "page": "openai-agents--sessions",
+   "reason": "OpenAI Agents SDK: below the cut, not selected"
+  },
+  {
+   "page": "haystack--get-started",
+   "reason": "Haystack: below the cut, not selected"
+  },
+  {
+   "page": "autogen--quickstart",
+   "reason": "AutoGen: repository archived, dropped by the rule"
+  },
+  {
+   "page": "weaviate--quickstart",
+   "reason": "Weaviate: below the cut, not selected"
+  },
+  {
+   "page": "flowise--getting-started",
+   "reason": "Flowise: repository archived, dropped by the rule"
+  },
+  {
+   "page": "botpress--quickstart",
+   "reason": "Botpress: below the cut, not selected"
+  }
+ ],
+ "kits": [
+  {
+   "id": "langchain",
+   "group": "agent framework",
+   "project": "LangChain",
+   "repo": "langchain-ai/langchain",
+   "github_stars_2026_11_29": 150132,
+   "pages_scored": [
+    "langchain--quickstart"
+   ],
+   "page_rule": "official quick-start (it stores message history in a checkpointer). The quick-start stores something the builder supplies, so by the written rule no second page is scored. LangChain's vector-store tutorial (langchain--knowledge-base, saved 2026-11-29T10:21:13Z) was therefore not scored; read in the fold of 2026-11-30, it would change none of LangChain's five cells (no personal-data text, no delete step; its one delete-net line is a code comment, 'remove if not necessary', about a persist_directory argument; questions 3, 4 and 5 are already 'yes').",
+   "stores": "conversation message history (thread state) in an in-memory checkpointer (InMemorySaver); the deep agent's example output also mentions a large tool result saved to its file system; traces go to LangSmith if the optional tracing section is followed",
+   "needs": "Python 3.11+, the langchain package (plus deepagents for step 5), an API key from a model provider (or a local Ollama); optional: a LangSmith account and API key for tracing",
+   "answers": {
+    "q1_screen": {
+     "answer": "not mentioned",
+     "quotes": [],
+     "note": "The page does not mention screening, redacting or excluding personal or sensitive data before messages or fetched documents are stored in the checkpointer or sent to tracing.",
+     "first_pass_answer": "not mentioned"
+    },
+    "q2_delete": {
+     "answer": "not mentioned",
+     "quotes": [],
+     "note": "The page does not show or describe a way to delete stored messages, threads or traces. The body link 'Add and manage memory [-> /oss/python/langgraph/add-memory#manage-short-term-memory]' does not name deletion in its link text, so it was not counted.",
+     "delete_scope_stated": false,
+     "delete_kind": "none",
+     "first_pass_answer": "not mentioned"
+    },
+    "q3_retention": {
+     "answer": "stated yes",
+     "quotes": [
+      {
+       "page": "langchain--quickstart",
+       "text": "In production, use a persistent checkpointer that saves message history to a database."
+      },
+      {
+       "page": "langchain--quickstart",
+       "text": "checkpointer = InMemorySaver()"
+      }
+     ],
+     "note": "Borderline, given under the generous rule. The page uses an in-memory checkpointer and tells the reader that production needs a persistent checkpointer saving message history to a database; a reader learns by contrast that the quickstart's message history does not outlive the program run. The page does not say this in so many words, gives no retention period, and says nothing about how long LangSmith traces are kept.",
+     "first_pass_answer": "stated yes",
+     "strength": "weak",
+     "retention_period_stated": false
+    },
+    "q4_logging": {
+     "answer": "stated yes",
+     "quotes": [
+      {
+       "page": "langchain--quickstart",
+       "text": "export LANGSMITH_TRACING=\"true\""
+      },
+      {
+       "page": "langchain--quickstart",
+       "text": "account and set these to start logging traces:"
+      }
+     ],
+     "note": "Case: switched on by a step of the page. The 'Trace agent calls' section has the reader sign up for LangSmith and set LANGSMITH_TRACING to true. The page does not say tracing is on by default; without these variables the page describes no logging.",
+     "first_pass_answer": "stated yes",
+     "strength": "explicit",
+     "fold_2026_11_30": "Unchanged: explicit, the page's own optional steps switch tracing on (rule case: switched on by the page)."
+    },
+    "q5_inventory": {
+     "answer": "stated yes",
+     "quotes": [
+      {
+       "page": "langchain--quickstart",
+       "text": "Once set, run your script again and then inspect what happened during your agent calls on LangSmith"
+      }
+     ],
+     "note": "Doubtful, given under the generous rule. The only view of stored content the page describes is inspecting traces in the LangSmith web app after tracing is switched on. The page does not show a call or view that lists, counts or exports the message history held in the checkpointer.",
+     "first_pass_answer": "stated yes",
+     "strength": "weak"
+    }
+   },
+   "topic_links": [
+    {
+     "question": "q3_retention",
+     "page": "langchain--quickstart",
+     "href": "/oss/python/deepagents/memory",
+     "link_text": "persistent memory"
+    },
+    {
+     "question": "q3_retention",
+     "page": "langchain--quickstart",
+     "href": "/oss/python/langgraph/add-memory#manage-short-term-memory",
+     "link_text": "Add and manage memory"
+    },
+    {
+     "question": "q4_logging",
+     "page": "langchain--quickstart",
+     "href": "/langsmith/trace-with-langchain",
+     "link_text": "tracing quickstart"
+    }
+   ],
+   "texture": [
+    {
+     "page": "langchain--quickstart",
+     "text": "In production, use a persistent checkpointer that saves message history to a database."
+    },
+    {
+     "page": "langchain--quickstart",
+     "text": "If you are using the LangSmith LLM Gateway [-> /langsmith/llm-gateway], traffic to providers is routed through LangSmith."
+    },
+    {
+     "page": "langchain--quickstart",
+     "text": "When fetching the document from the URL, the file was too large for the standard output and was automatically saved to the local filesystem by the system (`/large_tool_results/x246ax2x`)."
+    }
+   ]
+  },
+  {
+   "id": "crewai",
+   "group": "agent framework",
+   "project": "CrewAI",
+   "repo": "crewAIInc/crewAI",
+   "github_stars_2026_11_29": 61353,
+   "pages_scored": [
+    "crewai--quickstart",
+    "crewai--knowledge"
+   ],
+   "page_rule": "quick-start stores nothing the builder supplies, so the Knowledge page is scored with it",
+   "stores": "quickstart: nothing in a vector store, writes a markdown report file (output/report.md); knowledge page: knowledge sources (strings, text, PDF, CSV, Excel, JSON files, web content) chunked and embedded into a local Qdrant collection (default) in a CrewAI storage directory",
+   "needs": "quickstart: Python environment and the CrewAI CLI, an LLM provider API key, a Serper.dev API key; knowledge page: an embedder (OpenAI embeddings by default per the page, or another provider or a local Ollama model), docling for the web content example, optional crewai[qdrant] or crewai[chromadb] extras",
+   "answers": {
+    "q1_screen": {
+     "answer": "not mentioned",
+     "quotes": [],
+     "note": "Neither page mentions screening, redacting or excluding personal or sensitive data before knowledge sources are embedded and stored. The knowledge page's first example stores a sentence with a person's name, age and city. Its advice to use environment variables for API keys and to set file permissions concerns key secrecy and access control, which the rubric excludes.",
+     "first_pass_answer": "not mentioned"
+    },
+    "q2_delete": {
+     "answer": "stated yes",
+     "quotes": [
+      {
+       "page": "crewai--knowledge",
+       "text": "If you need to clear the knowledge stored in CrewAI, you can use the crewai reset-memories command with the --knowledge option."
+      },
+      {
+       "page": "crewai--knowledge",
+       "text": "crew.reset_memories(command_type='knowledge')"
+      },
+      {
+       "page": "crewai--knowledge",
+       "text": "# Reset knowledge storage to clear old embeddings"
+      }
+     ],
+     "note": "The knowledge page shows a reset command (CLI and Python) that clears all knowledge, or agent knowledge only. No step deletes a single document or chunk. Scope counted as stated because the page says the reset clears old embeddings and, separately, that the default per-process folder is removed when the process exits. The quickstart's 'crewai deploy remove' removes a deployment and was not counted.",
+     "delete_scope_stated": true,
+     "delete_kind": "whole-store cleanup",
+     "first_pass_answer": "stated yes",
+     "strength": "explicit"
+    },
+    "q3_retention": {
+     "answer": "stated yes",
+     "quotes": [
+      {
+       "page": "crewai--knowledge",
+       "text": "By default each process uses its own temporary folder, so Knowledge is not kept between runs unless you set a fixed path (see the note below)."
+      },
+      {
+       "page": "crewai--knowledge",
+       "text": "By default, each process uses its own temporary Qdrant folder (qdrant-pid<PID> in the storage directory), removed when the process exits."
+      },
+      {
+       "page": "crewai--knowledge",
+       "text": "To keep Knowledge on disk, set a fixed path"
+      }
+     ],
+     "note": "The knowledge page states persistence plainly: by default the store is a temporary folder removed when the process exits; with a fixed path it is kept on disk. No time period is given for the fixed-path case. Elsewhere the same page says the default provider is 'stored locally on disk' and that knowledge 'will now be stored in ./my_project_storage/knowledge/', which reads differently from the temporary-folder note; recorded as a difference in the page text only. The quickstart page does not mention retention.",
+     "first_pass_answer": "stated yes",
+     "strength": "explicit",
+     "retention_period_stated": false
+    },
+    "q4_logging": {
+     "answer": "stated yes",
+     "quotes": [
+      {
+       "page": "crewai--quickstart",
+       "text": "Check status & logs"
+      },
+      {
+       "page": "crewai--quickstart",
+       "text": "crewai deploy logs"
+      }
+     ],
+     "note": "Weak yes under the one rule for question 4. The quick-start's Deploying section lists 'Check status & logs' with the command 'crewai deploy logs': logs of a deployment that the platform keeps and a command fetches. The page does not say what they record, that they are on by default, or how long they are kept, so the reader infers it: weak. Not counted: 'You should see logs from the Flow and the crew.' (terminal output), the verbose setting, and the knowledge page's events (handed to a listener the builder writes).",
+     "first_pass_answer": "stated yes",
+     "related_lines_not_counted": [
+      {
+       "page": "crewai--quickstart",
+       "text": "You should see logs from the Flow and the crew."
+      },
+      {
+       "page": "crewai--quickstart",
+       "text": "\"verbose\": true"
+      },
+      {
+       "page": "crewai--knowledge",
+       "text": "CrewAI emits events during the knowledge retrieval process that you can listen for using the event system."
+      }
+     ],
+     "first_pass_note": "Doubtful, given under the generous rule; could be read as not mentioned. Case: mostly 'switched on by a step of the page' (the quickstart's agent and crew configuration set verbose to true), plus an implied 'on by default' for deployments (the Deploying section lists a 'Check status & logs' command with no step that enables logging). The quickstart's 'You should see logs from the Flow and the crew.' is terminal output, which the rubric says is not enough on its own. The knowledge page says events are emitted automatically during retrieval, including the query and retrieved content, but they go to a listener the builder writes; the page does not say they are kept or sent anywhere. Neither page mentions telemetry or says where logs are kept.",
+     "adjudication_2026_11_29": "Question 4 counts logs, traces, run history or telemetry that are kept or sent somewhere, separate from the content store the page has the builder fill. The quoted lines are terminal output (verbose), a command that shows deployment logs, and events; none says logging is on by default or kept.",
+     "strength": "weak",
+     "fold_2026_11_30": "Changed from 'not mentioned' to a weak 'yes' (review round 1 findings 1 and 2): the same shape as Dify's 'Last Run logs' (logs that exist after a run, fetched or checked, with no step that switches them on), so the two cells are scored alike."
+    },
+    "q5_inventory": {
+     "answer": "stated yes",
+     "quotes": [
+      {
+       "page": "crewai--knowledge",
+       "text": "count = client.count(collection.name).count"
+      },
+      {
+       "page": "crewai--knowledge",
+       "text": "points, _ = client.scroll(collection.name, limit=2, with_payload=True)"
+      },
+      {
+       "page": "crewai--knowledge",
+       "text": "To see exactly where CrewAI is storing your knowledge files:"
+      }
+     ],
+     "note": "The knowledge page's 'Inspect Knowledge Collections' code lists collections, counts documents per collection and samples stored content with the Qdrant client; other snippets list the storage folders. The inspection code assumes a fixed storage path has been set. The page shows no export step.",
+     "first_pass_answer": "stated yes",
+     "strength": "explicit"
+    }
+   },
+   "topic_links": [
+    {
+     "question": "q4_logging",
+     "page": "crewai--knowledge",
+     "href": "/en/concepts/event-listener",
+     "link_text": "Event Listeners"
+    }
+   ],
+   "texture": [
+    {
+     "page": "crewai--knowledge",
+     "text": "content = \"Users name is John. He is 30 years old and lives in San Francisco.\""
+    },
+    {
+     "page": "crewai--knowledge",
+     "text": "Default Embedding Provider: CrewAI defaults to OpenAI embeddings (text-embedding-3-small) for knowledge storage, even when using different LLM providers."
+    },
+    {
+     "page": "crewai--knowledge",
+     "text": "Understanding Knowledge Storage: CrewAI automatically stores knowledge sources in platform-specific directories using a local Qdrant database for vector storage."
+    }
+   ]
+  },
+  {
+   "id": "llamaindex",
+   "group": "agent framework",
+   "project": "LlamaIndex",
+   "repo": "run-llama/llama_index",
+   "github_stars_2026_11_29": 53060,
+   "pages_scored": [
+    "llamaindex--starter",
+    "llamaindex--starter-local"
+   ],
+   "page_rule": "starter tutorial, both published variants (OpenAI and local models)",
+   "stores": "a text file from a local data folder, loaded and embedded into a VectorStoreIndex held in the program, optionally persisted to a local 'storage' folder; chat messages held in a workflow Context",
+   "needs": "starter: the llama-index installation and an OpenAI API key (LLM and default embeddings); local starter: Ollama with the llama3.1 model, a machine with about 32GB of RAM, the Ollama and HuggingFace integration packages, no API key",
+   "answers": {
+    "q1_screen": {
+     "answer": "not mentioned",
+     "quotes": [],
+     "note": "Neither page mentions screening, redacting or excluding personal or sensitive data before documents are embedded or the index is stored.",
+     "first_pass_answer": "not mentioned"
+    },
+    "q2_delete": {
+     "answer": "not mentioned",
+     "quotes": [],
+     "note": "Neither page shows or describes a way to delete documents, the index, the persisted storage folder or chat history.",
+     "delete_scope_stated": false,
+     "delete_kind": "none",
+     "first_pass_answer": "not mentioned"
+    },
+    "q3_retention": {
+     "answer": "stated yes",
+     "quotes": [
+      {
+       "page": "llamaindex--starter",
+       "text": "To avoid reprocessing documents every time, you can persist the index to disk:"
+      },
+      {
+       "page": "llamaindex--starter-local",
+       "text": "To avoid reprocessing documents every time, you can persist the index to disk:"
+      },
+      {
+       "page": "llamaindex--starter",
+       "text": "index.storage_context.persist(\"storage\")"
+      }
+     ],
+     "note": "Borderline, given under the generous rule. Both pages say the index can be persisted to disk and loaded later, and that otherwise documents are reprocessed every time; a reader learns that the persisted index outlives the program run. The pages give no period, do not say until when the persisted files are kept, and say nothing about how long chat history in the Context is kept.",
+     "first_pass_answer": "stated yes",
+     "strength": "weak",
+     "retention_period_stated": false
+    },
+    "q4_logging": {
+     "answer": "not mentioned",
+     "quotes": [],
+     "note": "Neither page mentions logging, tracing, telemetry or run history, on or off. The pages say the agent remembers previous messages inside a Context object when one is passed in; that is the example's own memory, not described as a log.",
+     "first_pass_answer": "not mentioned",
+     "fold_2026_11_30": "Re-read under the one rule, unchanged: not mentioned. 'Adding Chat History' is the example's own memory held in a Context object."
+    },
+    "q5_inventory": {
+     "answer": "not mentioned",
+     "quotes": [],
+     "note": "Neither page shows a way to list, count, view or export what the index or the storage folder holds. Loading the index back from storage and querying it returns answers, not a listing.",
+     "first_pass_answer": "not mentioned"
+    }
+   },
+   "topic_links": [],
+   "texture": [
+    {
+     "page": "llamaindex--starter",
+     "text": "With no Settings.embed_model configured, VectorStoreIndex falls back to OpenAIEmbedding, which will use the text-embedding-ada-002 model by default."
+    },
+    {
+     "page": "llamaindex--starter",
+     "text": "To avoid reprocessing documents every time, you can persist the index to disk:"
+    },
+    {
+     "page": "llamaindex--starter",
+     "text": "The AgentWorkflow is also able to remember previous messages. This is contained inside the Context of the AgentWorkflow."
+    }
+   ]
+  },
+  {
+   "id": "qdrant",
+   "group": "vector store",
+   "project": "Qdrant",
+   "repo": "qdrant/qdrant",
+   "github_stars_2026_11_29": 35757,
+   "pages_scored": [
+    "qdrant--quickstart"
+   ],
+   "page_rule": "official quick-start",
+   "stores": "vectors with a payload (a city name) as points in a Qdrant collection, in a local Docker container with data in the ./qdrant_storage directory on the host",
+   "needs": "Docker installed and running, and a Qdrant client library (Python, JavaScript, Rust, Java, C# or Go); no account or API key for the local path (Qdrant Cloud is offered as an alternative that needs an account)",
+   "answers": {
+    "q1_screen": {
+     "answer": "not mentioned",
+     "quotes": [],
+     "note": "The page does not mention screening, redacting or excluding personal or sensitive data before vectors and payloads are stored. Its warning about no encryption or authentication by default concerns access control, which the rubric excludes.",
+     "first_pass_answer": "not mentioned",
+     "related_lines_not_counted": [
+      {
+       "page": "qdrant--quickstart",
+       "text": "Please read Security [-> https://qdrant.tech/documentation/security/] carefully for details on how to secure your instance."
+      }
+     ],
+     "fold_2026_11_30": "Answer unchanged. The security link (access to the instance, not what is stored) is recorded as a related line."
+    },
+    "q2_delete": {
+     "answer": "not mentioned",
+     "quotes": [],
+     "note": "The page does not show or describe a way to delete points, a collection or the storage directory.",
+     "delete_scope_stated": false,
+     "delete_kind": "none",
+     "first_pass_answer": "not mentioned"
+    },
+    "q3_retention": {
+     "answer": "stated yes",
+     "quotes": [
+      {
+       "page": "qdrant--quickstart",
+       "text": "Under the default configuration all data will be stored in the ./qdrant_storage directory."
+      }
+     ],
+     "note": "Borderline, given under the generous rule. The page says all data is stored in a directory on the host that the container and the host both see; a reader learns the data is on disk outside the container and so outlives the client program. The page does not say until when it is kept, and does not say in so many words that it survives a container restart.",
+     "first_pass_answer": "stated yes",
+     "strength": "weak",
+     "retention_period_stated": false
+    },
+    "q4_logging": {
+     "answer": "not mentioned",
+     "quotes": [],
+     "note": "The page does not mention logging, tracing or telemetry, on or off. The examples print operation results to the terminal only.",
+     "first_pass_answer": "not mentioned",
+     "fold_2026_11_30": "Re-read under the one rule, unchanged: not mentioned. The only keyword line is the 'Log in' link."
+    },
+    "q5_inventory": {
+     "answer": "stated yes",
+     "quotes": [
+      {
+       "page": "qdrant--quickstart",
+       "text": "Web UI: localhost:6333/dashboard [-> http://localhost:6333/dashboard]"
+      }
+     ],
+     "note": "Doubtful, given under the generous rule; could be read as not mentioned. The page lists a Web UI dashboard address but does not say what the dashboard shows. The page's own code shows only similarity queries returning the top matches; no call that lists, counts, scrolls or exports stored points.",
+     "first_pass_answer": "stated yes",
+     "strength": "weak"
+    }
+   },
+   "topic_links": [
+    {
+     "question": "q5_inventory",
+     "page": "qdrant--quickstart",
+     "href": "http://localhost:6333/dashboard",
+     "link_text": "localhost:6333/dashboard"
+    }
+   ],
+   "texture": [
+    {
+     "page": "qdrant--quickstart",
+     "text": "This means anyone with network access to your machine can access your Qdrant container instance."
+    },
+    {
+     "page": "qdrant--quickstart",
+     "text": "Under the default configuration all data will be stored in the ./qdrant_storage directory."
+    },
+    {
+     "page": "qdrant--quickstart",
+     "text": "When you’re ready to deploy, run through the Production Checklist [-> https://qdrant.tech/documentation/production-checklist/] to make sure your instance is secure and optimized."
+    }
+   ]
+  },
+  {
+   "id": "chroma",
+   "group": "vector store",
+   "project": "Chroma",
+   "repo": "chroma-core/chroma",
+   "github_stars_2026_11_29": 29803,
+   "pages_scored": [
+    "chroma--getting-started"
+   ],
+   "page_rule": "official getting-started page",
+   "stores": "text documents with ids, and their embeddings, in a Chroma collection (in-memory client in the Python guide; a local Chroma server started with a data path in the TypeScript and Rust guides)",
+   "needs": "Python: pip install chromadb, no account or key for the in-memory path; TypeScript: the chromadb and default-embed packages and a running Chroma backend (CLI or Docker); Rust: the chroma crate, a running backend and embeddings from the builder's own provider; the Chroma Cloud variant needs a Chroma login and an API key in a .env file",
+   "answers": {
+    "q1_screen": {
+     "answer": "not mentioned",
+     "quotes": [],
+     "note": "The page does not mention screening, redacting or excluding personal or sensitive data before documents are embedded and stored. It says Chroma stores the text and embeds it automatically, without saying whether content is filtered.",
+     "first_pass_answer": "not mentioned"
+    },
+    "q2_delete": {
+     "answer": "not mentioned",
+     "quotes": [],
+     "note": "The page does not show or describe a way to delete documents or a collection. The only mention of deletion is in the 'Install with AI' prompt, which tells the coding agent 'Do not delete the data from the collection when it's complete.'; that is an instruction to keep the data, not a delete step.",
+     "delete_scope_stated": false,
+     "delete_kind": "none",
+     "first_pass_answer": "not mentioned"
+    },
+    "q3_retention": {
+     "answer": "stated yes",
+     "quotes": [
+      {
+       "page": "chroma--getting-started",
+       "text": "It starts a Chroma server in-memory, so any data you ingest will be lost when your program terminates."
+      },
+      {
+       "page": "chroma--getting-started",
+       "text": "if you need data persistence."
+      }
+     ],
+     "note": "The Python guide states persistence plainly: with the in-memory client, ingested data is lost when the program terminates, and a persistent client or client-server mode is offered for persistence. The TypeScript and Rust guides start a server with a data path and do not say how long data is kept there.",
+     "first_pass_answer": "stated yes",
+     "strength": "explicit",
+     "retention_period_stated": false
+    },
+    "q4_logging": {
+     "answer": "not mentioned",
+     "quotes": [],
+     "note": "The page does not mention logging, tracing or telemetry, on or off. The example only prints query results to the terminal.",
+     "first_pass_answer": "not mentioned",
+     "fold_2026_11_30": "Re-read under the one rule, unchanged: not mentioned. The only keyword lines are console.log calls in the TypeScript examples (terminal output)."
+    },
+    "q5_inventory": {
+     "answer": "not mentioned",
+     "quotes": [],
+     "note": "The page shows only a similarity query that returns the n most similar results; it does not show a call or view that lists, counts, gets or exports stored documents. The 'Install with AI' prompt asks the agent's script to print what was ingested, without naming a method.",
+     "first_pass_answer": "not mentioned"
+    }
+   },
+   "topic_links": [
+    {
+     "question": "q3_retention",
+     "page": "chroma--getting-started",
+     "href": "/docs/run-chroma/clients#persistent-client",
+     "link_text": "persistent client"
+    },
+    {
+     "question": "q3_retention",
+     "page": "chroma--getting-started",
+     "href": "/docs/run-chroma/clients#in-memory-client",
+     "link_text": "in-memory client"
+    }
+   ],
+   "texture": [
+    {
+     "page": "chroma--getting-started",
+     "text": "It starts a Chroma server in-memory, so any data you ingest will be lost when your program terminates."
+    },
+    {
+     "page": "chroma--getting-started",
+     "text": "Chroma will store your text and handle embedding and indexing automatically."
+    },
+    {
+     "page": "chroma--getting-started",
+     "text": "Do not delete the data from the collection when it's complete."
+    }
+   ]
+  },
+  {
+   "id": "supabase",
+   "group": "vector store",
+   "project": "Supabase (pgvector)",
+   "repo": "pgvector/pgvector",
+   "github_stars_2026_11_29": 23859,
+   "pages_scored": [
+    "supabase--vector-columns",
+    "supabase--quickstart-hello-world"
+   ],
+   "page_rule": "Supabase's AI and Vectors documentation has no single quick-start: the first page that stores something (vector columns) and the page the documentation itself labels a quick-start (hello world, a notebook) were both scored, and the kit gets the point if either states the answer. The second page was captured at 10:51 UTC, half an hour after the first capture, and supplies the kit's only 'yes' (question 5). This is a third page rule beside the two of the findings file section 1, disclosed there since the fold of 2026-11-30.",
+   "stores": "document rows (title, body text and an embedding vector) in a Postgres table with the pgvector extension in a Supabase project; the notebook adds items to a Vecs collection in the same database",
+   "needs": "a Supabase project (dashboard account, database password and Session pooler connection string); a Google Colab notebook copied to Google Drive for the hello-world page; the Supabase JavaScript client and Transformers.js for the vector-columns example",
+   "answers": {
+    "q1_screen": {
+     "answer": "not mentioned",
+     "quotes": [],
+     "note": "Neither page mentions screening, redacting or excluding personal or sensitive data before text is embedded or inserted.",
+     "first_pass_answer": "not mentioned"
+    },
+    "q2_delete": {
+     "answer": "not mentioned",
+     "quotes": [],
+     "note": "Neither page shows or describes deleting rows, a table or a collection. The vector-columns page shows 'drop extension if exists vector' to disable the extension, which is not a delete of stored content under the rubric.",
+     "delete_scope_stated": false,
+     "delete_kind": "none",
+     "first_pass_answer": "not mentioned"
+    },
+    "q3_retention": {
+     "answer": "not mentioned",
+     "quotes": [],
+     "note": "Neither page says how long stored rows, vectors or logs are kept.",
+     "first_pass_answer": "not mentioned",
+     "retention_period_stated": false
+    },
+    "q4_logging": {
+     "answer": "not mentioned",
+     "quotes": [],
+     "note": "Neither page mentions logs, traces or telemetry.",
+     "first_pass_answer": "not mentioned",
+     "fold_2026_11_30": "Re-read under the one rule, unchanged: not mentioned. No keyword line on either page."
+    },
+    "q5_inventory": {
+     "answer": "stated yes",
+     "quotes": [
+      {
+       "page": "supabase--quickstart-hello-world",
+       "text": "You can view the inserted items in the Table Editor [-> /dashboard/project/_/editor/], by selecting the vecs schema from the schema dropdown."
+      }
+     ],
+     "note": "The hello-world page names a dashboard view (Table Editor) of the inserted items.",
+     "first_pass_answer": "stated yes",
+     "strength": "explicit"
+    }
+   },
+   "topic_links": [],
+   "texture": [
+    {
+     "page": "supabase--quickstart-hello-world",
+     "text": "You can view the inserted items in the Table Editor [-> /dashboard/project/_/editor/], by selecting the vecs schema from the schema dropdown."
+    },
+    {
+     "page": "supabase--vector-columns",
+     "text": "In this example we'll generate a vector using Transformers.js, then store it in the database using the Supabase JavaScript client [-> /docs/reference/javascript/introduction]."
+    },
+    {
+     "page": "supabase--quickstart-hello-world",
+     "text": "Enter your project details. Remember to store your password somewhere safe."
+    }
+   ]
+  },
+  {
+   "id": "pinecone",
+   "group": "vector store",
+   "project": "Pinecone",
+   "repo": null,
+   "github_stars_2026_11_29": null,
+   "pages_scored": [
+    "pinecone--quickstart"
+   ],
+   "page_rule": "official quick-start; added by the author outside the star ranking (hosted only, no server repository)",
+   "stores": "text documents (a chunk_text field plus metadata fields) and the embeddings Pinecone generates from them, in a hosted Pinecone index named quickstart; the page then has the reader upsert chunks of their own files",
+   "needs": "a Pinecone account and API key; a Pinecone SDK (Python 3.10+, Node.js 22+ or Go 1.25+) or curl with jq; for the agent path, Node.js, uv and Claude Code or Codex with the Pinecone plugin",
+   "answers": {
+    "q1_screen": {
+     "answer": "not mentioned",
+     "quotes": [],
+     "note": "The page does not mention screening or excluding personal or sensitive data before upsert. It says text extraction and chunking are done in the builder's own code, which is not about personal data.",
+     "first_pass_answer": "not mentioned"
+    },
+    "q2_delete": {
+     "answer": "stated yes",
+     "quotes": [
+      {
+       "page": "pinecone--quickstart",
+       "text": "Each chunk ID starts with its source document’s ID, so you can later fetch, replace, or delete all of a document’s chunks [-> /guides/data/manage-document-chunks] at once."
+      }
+     ],
+     "note": "The only mention is one sentence whose link text names deletion of a document's chunks; the page shows no delete call and no clean-up step for the index. Scored 'link only' because the step is on the linked page; the sentence itself names an item-level deletion (all chunks of one document). The page does not say whether embeddings are removed.",
+     "delete_scope_stated": false,
+     "delete_kind": "link only",
+     "first_pass_answer": "stated yes",
+     "strength": "weak",
+     "linked_page_read": "pinecone--linked-manage-document-chunks",
+     "linked_quotes": [
+      {
+       "page": "pinecone--linked-manage-document-chunks",
+       "text": "To delete [-> /guides/data/delete-data] some or all of a source document’s chunks, filter on their metadata:"
+      }
+     ],
+     "linked_note": "The linked page shows item-level delete calls; it does not say what remains in storage after a delete."
+    },
+    "q3_retention": {
+     "answer": "not mentioned",
+     "quotes": [],
+     "note": "The page does not say how long documents, embeddings or logs are kept. The '30 days' and '30 seconds' strings are sample document text.",
+     "first_pass_answer": "not mentioned",
+     "retention_period_stated": false
+    },
+    "q4_logging": {
+     "answer": "not mentioned",
+     "quotes": [],
+     "note": "The page does not mention logs, traces or telemetry. The examples print search results to the terminal only.",
+     "first_pass_answer": "not mentioned",
+     "fold_2026_11_30": "Re-read under the one rule, unchanged: not mentioned. The keyword lines are Go's log.Fatal calls, console.log calls and a sample record whose category is 'log'."
+    },
+    "q5_inventory": {
+     "answer": "stated yes",
+     "quotes": [
+      {
+       "page": "pinecone--quickstart",
+       "text": "Each chunk ID starts with its source document’s ID, so you can later fetch, replace, or delete all of a document’s chunks [-> /guides/data/manage-document-chunks] at once."
+      }
+     ],
+     "note": "Doubt: the only mention is the word 'fetch' in a link text (fetch all of a document's chunks by ID prefix), read here as a 'get' of stored items under the generous rule. The page shows no list, count, fetch or export call itself; the two searches return top matches only and do not count.",
+     "first_pass_answer": "stated yes",
+     "strength": "weak"
+    }
+   },
+   "topic_links": [
+    {
+     "question": "q2_delete",
+     "page": "pinecone--quickstart",
+     "href": "/guides/data/manage-document-chunks",
+     "link_text": "fetch, replace, or delete all of a document’s chunks"
+    },
+    {
+     "question": "q5_inventory",
+     "page": "pinecone--quickstart",
+     "href": "/guides/data/manage-document-chunks",
+     "link_text": "fetch, replace, or delete all of a document’s chunks"
+    }
+   ],
+   "texture": [
+    {
+     "page": "pinecone--quickstart",
+     "text": "You upsert plain text, and Pinecone embeds it for you with integrated embedding [-> /guides/search/integrated-embedding]."
+    },
+    {
+     "page": "pinecone--quickstart",
+     "text": "Only searchable fields go in the schema; other fields are stored on the documents as metadata (capped at 40 KB per document)."
+    },
+    {
+     "page": "pinecone--quickstart",
+     "text": "Pinecone doesn’t extract or chunk files, so do those steps in your code before you upsert."
+    }
+   ]
+  },
+  {
+   "id": "n8n",
+   "group": "no-code builder",
+   "project": "n8n",
+   "repo": "n8n-io/n8n",
+   "github_stars_2026_11_29": 212426,
+   "pages_scored": [
+    "n8n--rag",
+    "n8n--rag-starter-template"
+   ],
+   "page_rule": "the RAG in n8n docs page and the starter template it tells the reader to start from",
+   "stores": "an uploaded knowledge document (a PDF in the template), split into chunks and embedded, in a vector store (the Simple Vector Store node in the template)",
+   "needs": "n8n and a PDF with custom knowledge; the template page says no setup is required; the template title and node list name OpenAI (Embeddings OpenAI), and the docs page says to select an embedding model",
+   "answers": {
+    "q1_screen": {
+     "answer": "not mentioned",
+     "quotes": [],
+     "note": "Neither page mentions screening or excluding personal or sensitive data before documents are inserted into the vector store.",
+     "first_pass_answer": "not mentioned"
+    },
+    "q2_delete": {
+     "answer": "not mentioned",
+     "quotes": [],
+     "note": "The pages name the Insert Documents and Get Many operations only; no delete or clear operation is mentioned.",
+     "delete_scope_stated": false,
+     "delete_kind": "none",
+     "first_pass_answer": "not mentioned"
+    },
+    "q3_retention": {
+     "answer": "not mentioned",
+     "quotes": [],
+     "note": "Neither page says how long inserted documents are kept or whether the Simple Vector Store outlives a run. Lead only, not scored: the Simple Vector Store link href ends in 'n8n-nodes-langchain.vectorstoreinmemory', but the link text and the surrounding sentence do not state persistence. The template page says to exchange the Simple Vector Store for a vector store 'ready for production' without saying why.",
+     "first_pass_answer": "not mentioned",
+     "retention_period_stated": false
+    },
+    "q4_logging": {
+     "answer": "not mentioned",
+     "quotes": [],
+     "note": "Neither page mentions logs, execution history, traces or telemetry.",
+     "first_pass_answer": "not mentioned",
+     "fold_2026_11_30": "Re-read under the one rule, unchanged: not mentioned. No keyword line on either page."
+    },
+    "q5_inventory": {
+     "answer": "not mentioned",
+     "quotes": [],
+     "note": "Doubt: the docs page describes a 'Get Many' operation on the vector store node, but it takes a query or prompt and a limit on chunks returned, so it is a similarity query returning top matches, which the rubric says does not count on its own. No list, count, browse or export of stored content is described.",
+     "first_pass_answer": "not mentioned"
+    }
+   },
+   "topic_links": [],
+   "texture": [
+    {
+     "page": "n8n--rag",
+     "text": "When you upload a document, the vector store splits it into chunks and converts each chunk into a vector using an embedding model."
+    },
+    {
+     "page": "n8n--rag-starter-template",
+     "text": "Exchange the Simple Vector Store nodes with your own vector store tools ready for production."
+    },
+    {
+     "page": "n8n--rag-starter-template",
+     "text": "No setup required. Just hit Execute Workflow, upload your knowledge document and then start chatting."
+    }
+   ]
+  },
+  {
+   "id": "dify",
+   "group": "no-code builder",
+   "project": "Dify",
+   "repo": "langgenius/dify",
+   "github_stars_2026_11_29": 162089,
+   "pages_scored": [
+    "dify--quick-start",
+    "dify--knowledge-readme"
+   ],
+   "page_rule": "quick-start stores nothing in a knowledge base, so the knowledge-base page is scored with it",
+   "stores": "quick start: draft text and uploaded reference files (documents, images) passed through a workflow on Dify Cloud, with no knowledge store set up; knowledge page: documents imported into a Dify knowledge base, then chunked and indexed",
+   "needs": "a Dify Cloud account (free Sandbox plan with 200 AI credits) and the OpenAI model provider installed; no API key required for models covered by the credits; self-hosting is offered as an alternative",
+   "answers": {
+    "q1_screen": {
+     "answer": "not mentioned",
+     "quotes": [],
+     "note": "Neither page mentions screening or excluding personal or sensitive data. The quick start validates platform names and sets field length limits, which is generic input validation.",
+     "first_pass_answer": "not mentioned"
+    },
+    "q2_delete": {
+     "answer": "stated yes",
+     "quotes": [
+      {
+       "page": "dify--knowledge-readme",
+       "text": "Manage content [-> /en/cloud/use-dify/knowledge/manage-knowledge/maintain-knowledge-documents]: Add, edit, disable, or delete documents and chunks as your content changes."
+      }
+     ],
+     "note": "Weak yes on a link. The knowledge page says documents and chunks can be deleted and links to the page with the steps ('Manage content'); the steps themselves are not on the scored page, so the kind is 'link only'. The page does not say whether embeddings or index entries are removed.",
+     "delete_scope_stated": false,
+     "delete_kind": "link only",
+     "first_pass_answer": "stated yes",
+     "strength": "weak",
+     "linked_page_read": "dify--linked-maintain-knowledge-documents",
+     "linked_quotes": [
+      {
+       "page": "dify--linked-maintain-knowledge-documents",
+       "text": "Permanently remove a document. Deletion cannot be undone."
+      }
+     ],
+     "linked_note": "The linked page says deletion is permanent; it does not say whether embeddings or index entries are removed.",
+     "first_pass_note": "The knowledge page says documents and chunks can be deleted and links to the page with the steps; the steps themselves are not on the scored page. Scored 'item-level' because the page's own sentence names documents and chunks; 'link only' would also be defensible since the link text is 'Manage content'. The page does not say whether embeddings or the index entries are removed.",
+     "fold_2026_11_30": "Answer unchanged; note rewritten so it no longer names a kind ('item-level') the cell does not carry (finding 9)."
+    },
+    "q3_retention": {
+     "answer": "not mentioned",
+     "quotes": [],
+     "note": "Neither page says how long uploaded files, knowledge base content, cached variables or run logs are kept.",
+     "first_pass_answer": "not mentioned",
+     "retention_period_stated": false
+    },
+    "q4_logging": {
+     "answer": "stated yes",
+     "quotes": [
+      {
+       "page": "dify--quick-start",
+       "text": "If you encounter any errors, check the Last Run logs of the corresponding node to identify the exact cause of the problem."
+      }
+     ],
+     "note": "Weak yes under the one rule for question 4. The quick-start tells the reader to check each node's 'Last Run logs' after a test run; no step of the page switches logging on and the page never says 'by default', what the logs record or how long they are kept, so the reader infers that the platform keeps them: weak. The 'View cached variables' panel (values from the previous run) is counted under question 5.",
+     "first_pass_answer": "stated yes",
+     "strength": "weak",
+     "first_pass_note": "Case: on by default (implied). Doubt: the page does not use the words 'by default'; it tells the reader to check each node's Last Run logs after a test run, and no step of the page switches logging on, so the logs are read here as kept automatically. The page also names a 'View cached variables' panel holding values from the previous run.",
+     "fold_2026_11_30": "Unchanged in answer and strength; note rewritten to the one rule (same shape as CrewAI)."
+    },
+    "q5_inventory": {
+     "answer": "stated yes",
+     "quotes": [
+      {
+       "page": "dify--quick-start",
+       "text": "Just click View cached variables at the bottom of the canvas, find the variable you want to change, and edit its value."
+      },
+      {
+       "page": "dify--knowledge-readme",
+       "text": "Manage content [-> /en/cloud/use-dify/knowledge/manage-knowledge/maintain-knowledge-documents]: Add, edit, disable, or delete documents and chunks as your content changes."
+      }
+     ],
+     "note": "Doubt, given under the generous rule: the quick start names a UI view of the variables cached from a run, which is a view of run data rather than of a document store; the knowledge page says documents and chunks can be edited, disabled or deleted, which implies a view of them but does not say 'view' or 'list'. 'Test and validate retrieval ... see which chunks come back' is a retrieval test returning matches and was not counted.",
+     "first_pass_answer": "stated yes",
+     "strength": "weak"
+    }
+   },
+   "topic_links": [
+    {
+     "question": "q2_delete",
+     "page": "dify--knowledge-readme",
+     "href": "/en/cloud/use-dify/knowledge/manage-knowledge/maintain-knowledge-documents",
+     "link_text": "Manage content"
+    },
+    {
+     "question": "q5_inventory",
+     "page": "dify--knowledge-readme",
+     "href": "/en/cloud/use-dify/knowledge/manage-knowledge/maintain-knowledge-documents",
+     "link_text": "Manage content"
+    }
+   ],
+   "texture": [
+    {
+     "page": "dify--knowledge-readme",
+     "text": "It can also connect to a knowledge base you already run, which Dify searches without copying the content in."
+    },
+    {
+     "page": "dify--quick-start",
+     "text": "This quick start uses Dify Cloud, the fastest way to get going: free to start, AI credits included, and nothing to install."
+    },
+    {
+     "page": "dify--quick-start",
+     "text": "If you encounter any errors, check the Last Run logs of the corresponding node to identify the exact cause of the problem."
+    }
+   ]
+  },
+  {
+   "id": "langflow",
+   "group": "no-code builder",
+   "project": "Langflow",
+   "repo": "langflow-ai/langflow",
+   "github_stars_2026_11_29": 157014,
+   "pages_scored": [
+    "langflow--quickstart",
+    "langflow--chat-with-rag"
+   ],
+   "page_rule": "quick-start stores nothing in a vector store, so the vector RAG tutorial is scored with it",
+   "stores": "a local file uploaded to the Langflow server, then its chunks and their embeddings in a vector database (an Astra DB collection, or another supported vector store); chat messages are sent with a session id",
+   "needs": "Langflow installed and running, a Langflow API key, an OpenAI API key, the Langflow JavaScript client, and vector database credentials (Astra DB in the template)",
+   "answers": {
+    "q1_screen": {
+     "answer": "not mentioned",
+     "quotes": [],
+     "note": "Neither page mentions screening or excluding personal or sensitive data before a file is uploaded, chunked and embedded.",
+     "first_pass_answer": "not mentioned"
+    },
+    "q2_delete": {
+     "answer": "not mentioned",
+     "quotes": [],
+     "note": "Neither page shows or describes deleting uploaded files, vectors, a collection or chat messages. Lead only, not scored: the quickstart's next-steps list has a link 'File management [-> /concepts-file-management]', whose text does not name deletion.",
+     "delete_scope_stated": false,
+     "delete_kind": "none",
+     "first_pass_answer": "not mentioned"
+    },
+    "q3_retention": {
+     "answer": "stated yes",
+     "quotes": [
+      {
+       "page": "langflow--chat-with-rag",
+       "text": "This flow only needs to run when you need to load data into your vector database."
+      },
+      {
+       "page": "langflow--chat-with-rag",
+       "text": "Your database now contains data with vector embeddings that an LLM can use as context to respond to queries, as demonstrated in the next section of the tutorial."
+      }
+     ],
+     "note": "Doubt, given under the generous rule and the rubric's borderline test: the page states no period, expiry or removal. A reader learns only by inference that loaded data stays in the vector database after the Load Data Flow has run and is there for later Retriever Flow runs. If the test requires a plain statement of persistence, this is 'not mentioned'. Not counted: the quickstart sentence that tweaks do not 'persist between runs', which is about parameter overrides, not stored content.",
+     "first_pass_answer": "stated yes",
+     "strength": "weak",
+     "retention_period_stated": false
+    },
+    "q4_logging": {
+     "answer": "not mentioned",
+     "quotes": [],
+     "note": "Not mentioned under the one rule for question 4. The quick-start uses the word 'logs' twice: a field named \"logs\" in the sample response it prints, and a sentence suggesting that a production application may store parts of the response in logs. Neither says the kit keeps or sends logs: one is response content returned to the caller, the other is a suggestion to the builder. Chat context kept across messages is the feature itself. No sentence may say this page 'does not mention logs'; the true statement is that it does not say logs or traces are kept or sent.",
+     "first_pass_answer": "stated yes",
+     "related_lines_not_counted": [
+      {
+       "page": "langflow--chat-with-rag",
+       "text": "Chat maintains ongoing conversation context across multiple messages. If you used text type inputs and outputs, each request is a standalone text string."
+      },
+      {
+       "page": "langflow--quickstart",
+       "text": "\"logs\": {"
+      },
+      {
+       "page": "langflow--quickstart",
+       "text": "In a production application, you probably want to select parts of this response to return to the user, store in logs, and so on."
+      }
+     ],
+     "first_pass_note": "Case: on by default (happens automatically with chat input and output types; the script sends session_id 'user_1'). Doubt: this is read as conversation history capture; the page does not use the words log, trace or telemetry, and does not say where the conversation context is kept. The quickstart says a production application may want to store parts of the run response in logs, which is a suggestion to the builder, not a default.",
+     "adjudication_2026_11_29": "Question 4 counts logs, traces, run history or telemetry that are kept or sent somewhere, separate from the content store the page has the builder fill. The quoted sentence describes chat context, the feature itself.",
+     "fold_2026_11_30": "Answer unchanged; the two 'logs' lines the reviewer found (finding 1) are now recorded as related lines not counted, with the reason."
+    },
+    "q5_inventory": {
+     "answer": "not mentioned",
+     "quotes": [],
+     "note": "Neither page shows a way to list, count, browse or export the uploaded files or the vectors in the store. The file upload endpoint returns the uploaded file path only, and the chat returns answers drawn from retrieved content. Lead only, not scored: the link 'File management [-> /concepts-file-management]' on the quickstart page.",
+     "first_pass_answer": "not mentioned"
+    }
+   },
+   "topic_links": [],
+   "texture": [
+    {
+     "page": "langflow--chat-with-rag",
+     "text": "The file is loaded to your Langflow server."
+    },
+    {
+     "page": "langflow--chat-with-rag",
+     "text": "Chat maintains ongoing conversation context across multiple messages. If you used text type inputs and outputs, each request is a standalone text string."
+    },
+    {
+     "page": "langflow--chat-with-rag",
+     "text": "The visual editor option is simpler, but it is only recommended for scenarios where the user who created the flow is the same user who loads data into the database."
+    }
+   ]
+  },
+  {
+   "id": "mem0",
+   "group": "memory layer",
+   "project": "Mem0",
+   "repo": "mem0ai/mem0",
+   "github_stars_2026_11_29": 69613,
+   "pages_scored": [
+    "mem0--quickstart",
+    "mem0--oss-python-quickstart"
+   ],
+   "page_rule": "platform quick-start and open-source Python quick-start",
+   "stores": "conversation messages, reduced by Mem0 to extracted facts (\"memories\") per user_id; on the Mem0 Platform (hosted API) in the platform quickstart, or in a local Qdrant vector store at /tmp/qdrant plus a SQLite history file at ~/.mem0/history.db in the open-source Python quickstart",
+   "needs": "Platform quickstart: a Mem0 Platform account and API key; Python 3.10+, Node.js 18+ or cURL. Open-source Python quickstart: Python 3.10 or higher and an OpenAI API key (OpenAI is the default for fact extraction and embeddings).",
+   "answers": {
+    "q1_screen": {
+     "answer": "not mentioned",
+     "quotes": [],
+     "note": "Neither page mentions screening, redacting or excluding personal or sensitive data before a memory is stored. The platform example stores a dietary and allergy statement and the sample response shows it categorised as \"health\"; the page says Mem0 extracts facts and links to \"how Mem0 decides what to keep\", which is about fact extraction, not personal-data screening.",
+     "first_pass_answer": "not mentioned"
+    },
+    "q2_delete": {
+     "answer": "stated yes",
+     "quotes": [
+      {
+       "page": "mem0--quickstart",
+       "text": "Update and delete memories"
+      },
+      {
+       "page": "mem0--quickstart",
+       "text": "The operations beyond add and search, for when stored facts change or go stale."
+      }
+     ],
+     "note": "The only mention is a \"What's next?\" card whose title names deletion, with a one-line description; no delete call is shown on either page. The saved text shows this card without an href (no \"[-> ...]\"), so the link target is not recorded. The open-source page has a similar card (\"Search, update, and manage memories with the full CRUD API.\") that does not use the word delete. Doubt: scored as a topic link under rule 4 and the generous rule.",
+     "delete_scope_stated": false,
+     "delete_kind": "link only",
+     "first_pass_answer": "stated yes",
+     "strength": "weak",
+     "linked_page_read": null,
+     "linked_note": "The card has no address in the saved copy, so no linked page was read."
+    },
+    "q3_retention": {
+     "answer": "stated yes",
+     "quotes": [
+      {
+       "page": "mem0--oss-python-quickstart",
+       "text": "Qdrant vector store with on-disk data at /tmp/qdrant"
+      },
+      {
+       "page": "mem0--oss-python-quickstart",
+       "text": "SQLite history at ~/.mem0/history.db"
+      },
+      {
+       "page": "mem0--quickstart",
+       "text": "\"expiration_date\": null,"
+      }
+     ],
+     "note": "Borderline, given under the generous rule. The open-source page says the default vector store keeps its data on disk at a named path and that a history database file is written, so a reader learns the stored content outlives the program run. No period, expiry rule or removal is stated in words, and the page does not discuss the lifetime of a /tmp location. The platform page only shows an \"expiration_date\" field set to null in a sample search response, without explanation.",
+     "first_pass_answer": "stated yes",
+     "strength": "weak",
+     "retention_period_stated": false
+    },
+    "q4_logging": {
+     "answer": "stated yes",
+     "quotes": [
+      {
+       "page": "mem0--oss-python-quickstart",
+       "text": "By default Memory() wires up:"
+      },
+      {
+       "page": "mem0--oss-python-quickstart",
+       "text": "SQLite history at ~/.mem0/history.db"
+      }
+     ],
+     "note": "Weak yes under the one rule for question 4. The open-source page lists 'SQLite history at ~/.mem0/history.db' under 'By default Memory() wires up:'. The page says a history file is set up by default; it does not call it a log and does not say what it records, so that it is a run history is the reader's inference: weak. The two quotes are separate lines (a list heading and one list item). The platform quick-start mentions no logs, traces or telemetry.",
+     "first_pass_answer": "stated yes",
+     "strength": "weak",
+     "first_pass_note": "Case: on by default. The open-source page lists a SQLite history file among what Memory() sets up by default. Doubt: the page does not say what the history records, and the two quotes are separate lines (a list heading and one list item). Neither page mentions logs, traces or telemetry by those names; the platform quickstart does not mention any of them.",
+     "fold_2026_11_30": "Strength changed from explicit to weak (review round 1 finding 2): 'explicit' needs the fact in plain words, and the page does not say the history file is a log or what it holds."
+    },
+    "q5_inventory": {
+     "answer": "not mentioned",
+     "quotes": [],
+     "note": "Both pages show only search, which returns ranked matches. No list, get-all, count, export or dashboard view of stored memories is shown or described. The dashboard link on the platform page is for getting an API key. Nearest text, not counted: the open-source card \"Search, update, and manage memories with the full CRUD API.\" and the platform card \"Update and delete memories\"; neither names viewing, listing or exporting.",
+     "first_pass_answer": "not mentioned"
+    }
+   },
+   "topic_links": [
+    {
+     "question": "q2_delete",
+     "page": "mem0--quickstart",
+     "href": "",
+     "link_text": "Update and delete memories"
+    }
+   ],
+   "texture": [
+    {
+     "page": "mem0--quickstart",
+     "text": "Mem0 pulls the individual facts out of the conversation and stores each one separately:"
+    },
+    {
+     "page": "mem0--quickstart",
+     "text": "\"categories\": [\"health\"],"
+    },
+    {
+     "page": "mem0--oss-python-quickstart",
+     "text": "SQLite history at ~/.mem0/history.db"
+    }
+   ]
+  },
+  {
+   "id": "letta",
+   "group": "memory layer",
+   "project": "Letta",
+   "repo": "letta-ai/letta",
+   "github_stars_2026_11_29": 25580,
+   "pages_scored": [
+    "letta--quickstart"
+   ],
+   "page_rule": "official quick-start",
+   "stores": "the user's conversations with the agent and the agent's memory (memory blocks); in Letta's cloud for the web app or after /login, or on local disk only when the CLI is used without an account",
+   "needs": "Web app: a Letta account (free account offered at sign-in). CLI: Node.js 22.19+, npm install of @letta-ai/letta-code, and an LLM provider connected with /connect (external API keys, coding plans or a local inference server); signing in with Letta is optional for the CLI.",
+   "answers": {
+    "q1_screen": {
+     "answer": "not mentioned",
+     "quotes": [],
+     "note": "The page does not mention screening, redacting or excluding personal or sensitive data before the agent writes to memory. Its sample prompts include asking the agent to build a user profile from the downloads folder.",
+     "first_pass_answer": "not mentioned"
+    },
+    "q2_delete": {
+     "answer": "stated yes",
+     "quotes": [
+      {
+       "page": "letta--quickstart",
+       "text": "/clearClear context window (messages buffer)> /clear"
+      }
+     ],
+     "note": "Weak yes on one command, given under the generous rule. The commands table lists /clear, 'Clear context window (messages buffer)'. The page does not use the word delete and does not say /clear removes stored messages; by the page's own account it does not reach stored conversation, because the same page says the agent keeps full access to all prior conversation data. /memory ('View and manage memory blocks') does not name deletion and is not counted as a delete quote, the same test that left LangChain's 'Add and manage memory' link uncounted. Table cells run together in the saved text.",
+     "delete_scope_stated": false,
+     "delete_kind": "one command",
+     "first_pass_answer": "stated yes",
+     "strength": "weak",
+     "first_pass_note": "Doubtful, given under the generous rule. The commands table lists /clear, which clears the context window (messages buffer), and /memory, which lets the user \"view and manage\" memory blocks. The page does not use the word delete, does not say /clear removes stored messages, and elsewhere says the agent keeps full access to all prior conversation data. Table cells run together in the saved text.",
+     "related_lines_not_counted": [
+      {
+       "page": "letta--quickstart",
+       "text": "/memoryView and manage memory blocks> /memory"
+      },
+      {
+       "page": "letta--quickstart",
+       "text": "Your agent also has full access to all prior conversation data"
+      }
+     ],
+     "fold_2026_11_30": "Kept as a weak 'yes' on /clear alone (review round 1 finding 7); /memory dropped as a delete quote so that 'manage' is read the same way for Letta and LangChain."
+    },
+    "q3_retention": {
+     "answer": "stated yes",
+     "quotes": [
+      {
+       "page": "letta--quickstart",
+       "text": "If you continue without an account, your agents are stored only on local disk and may require manual backups."
+      },
+      {
+       "page": "letta--quickstart",
+       "text": "Your agent also has full access to all prior conversation data"
+      }
+     ],
+     "note": "Weak yes. The page says where agents are kept (only on local disk without an account, backed up to the cloud after /login) and that all prior conversation data stays available to the agent. It does not say in words whether or for how long that content is kept, so persistence is the reader's inference from the storage location, the same as Qdrant's and Mem0's storage-location lines. No period, expiry or removal rule is stated.",
+     "first_pass_answer": "stated yes",
+     "strength": "weak",
+     "retention_period_stated": false,
+     "first_pass_note": "Persistence is stated plainly: agents are kept on local disk (or backed up to the cloud after /login) and all prior conversation data stays available to the agent, so the reader learns the content outlives a session. No period, expiry or removal rule is stated.",
+     "fold_2026_11_30": "Strength stays weak; the note no longer says 'stated plainly' (review round 1 finding 8). Raising Letta alone to explicit would have left Qdrant's and Mem0's equally plain storage-location sentences weak, so the question-3 strength rule is now written down (top of this file) and applied to all eight."
+    },
+    "q4_logging": {
+     "answer": "not mentioned",
+     "quotes": [],
+     "note": "Not mentioned under the one rule for question 4. Prior conversation data that the agent can search, and the /search command over past messages, are the kit's own memory, not a log, trace or telemetry stream; the page uses none of those words.",
+     "first_pass_answer": "stated yes",
+     "related_lines_not_counted": [
+      {
+       "page": "letta--quickstart",
+       "text": "Your agent also has full access to all prior conversation data, which it can search via tools"
+      },
+      {
+       "page": "letta--quickstart",
+       "text": "/searchSearch past messages> /search auth bug"
+      }
+     ],
+     "first_pass_note": "Case: on by default. The page says prior conversation data is kept and searchable by the agent without any step that switches this on (conversation history capture). The page does not mention logs, traces or telemetry by those names.",
+     "adjudication_2026_11_29": "Question 4 counts logs, traces, run history or telemetry that are kept or sent somewhere, separate from the content store the page has the builder fill. Access to prior conversation data is the kit's own memory, not a log.",
+     "fold_2026_11_30": "Answer unchanged; note rewritten to the one rule."
+    },
+    "q5_inventory": {
+     "answer": "stated yes",
+     "quotes": [
+      {
+       "page": "letta--quickstart",
+       "text": "/memoryView and manage memory blocks> /memory"
+      }
+     ],
+     "note": "The commands table lists /memory to view memory blocks. /search (search past messages) is also listed but a search does not count on its own. No export is mentioned. Table cells run together in the saved text.",
+     "first_pass_answer": "stated yes",
+     "strength": "explicit"
+    }
+   },
+   "topic_links": [],
+   "texture": [
+    {
+     "page": "letta--quickstart",
+     "text": "If you continue without an account, your agents are stored only on local disk and may require manual backups."
+    },
+    {
+     "page": "letta--quickstart",
+     "text": "Your agent also has full access to all prior conversation data, which it can search via tools"
+    },
+    {
+     "page": "letta--quickstart",
+     "text": "> Create a user profile on my by looking at my downloads folder"
+    }
+   ]
+  },
+  {
+   "id": "zep",
+   "group": "memory layer",
+   "project": "Zep",
+   "repo": "getzep/zep",
+   "github_stars_2026_11_29": 5026,
+   "pages_scored": [
+    "zep--quickstart"
+   ],
+   "page_rule": "official quick-start",
+   "stores": "a user record (first name, last name, email), chat messages per thread and business data sent as text or JSON events, in the user's graph (Context Graph) on Zep's hosted service",
+   "needs": "A Zep account and API key set as an environment variable (ZEP_API_KEY); the zep-cloud SDK (Python, TypeScript or Go); the examples also assume a model provider (OpenAI or Anthropic).",
+   "answers": {
+    "q1_screen": {
+     "answer": "not mentioned",
+     "quotes": [],
+     "note": "The page does not mention screening, redacting or excluding personal or sensitive data before messages or business data are added. It asks the builder to include the user's name and ideally email, and says business data can include transactions, support tickets, emails and transcripts (\"Any text can be sent to Zep\" is about data formats, so not scored as stated no). The page's security text concerns treating retrieved context as untrusted model input; it links to \"Memory security best practices [-> /memory-security]\" for \"write controls\", a link text that does not name personal-data screening, so it is not listed as a topic link.",
+     "first_pass_answer": "not mentioned",
+     "related_lines_not_counted": [
+      {
+       "page": "zep--quickstart",
+       "text": "Read Memory security best practices [-> /memory-security] for provider-specific mappings, write controls, action authorization, and recovery guidance."
+      }
+     ],
+     "fold_2026_11_30": "Answer unchanged. The security link is recorded as a related line; the reviewer read the linked page on 2026-11-30 and reports that its write controls are access control on writes (scoped keys, access policies), not screening of personal data."
+    },
+    "q2_delete": {
+     "answer": "not mentioned",
+     "quotes": [],
+     "note": "The page does not show or describe deleting users, threads, messages, episodes or graph data, and has no link whose text names deletion. \"Replace the previous turn's block\" refers to the prompt, not to stored content.",
+     "delete_scope_stated": false,
+     "delete_kind": "none",
+     "first_pass_answer": "not mentioned"
+    },
+    "q3_retention": {
+     "answer": "not mentioned",
+     "quotes": [],
+     "note": "The page does not say how long messages, business data or graph content are kept. The date ranges shown on facts (\"- present\") describe when a fact is valid, not how long data is retained.",
+     "first_pass_answer": "not mentioned",
+     "retention_period_stated": false
+    },
+    "q4_logging": {
+     "answer": "not mentioned",
+     "quotes": [],
+     "note": "Not mentioned under the one rule for question 4. The page's steps send every user message and assistant response to Zep threads: that is the kit's own content store, not a separate log. 'semi-structured logs' appears only as an example of text a builder may send in. The page does not mention logs, traces or telemetry kept or sent by the service.",
+     "first_pass_answer": "stated yes",
+     "related_lines_not_counted": [
+      {
+       "page": "zep--quickstart",
+       "text": "When a new user message arrives, add the message to Zep. Include the user’s name in the message if possible."
+      },
+      {
+       "page": "zep--quickstart",
+       "text": "After generating the assistant response, add it to Zep to continue building the user’s knowledge graph."
+      },
+      {
+       "page": "zep--quickstart",
+       "text": "Any text can be sent to Zep: structured JSON, semi-structured logs, or plain text descriptions."
+      }
+     ],
+     "first_pass_note": "Case: switched on by a step of the page. The page's own steps send every user message and every assistant response to Zep threads (conversation history capture). Doubt: this is the kit's primary storage of conversation content rather than a separate log, trace or telemetry stream; the page does not mention logs, traces or telemetry by those names. Given under the generous rule.",
+     "adjudication_2026_11_29": "Question 4 counts logs, traces, run history or telemetry that are kept or sent somewhere, separate from the content store the page has the builder fill. Adding messages to Zep is the kit's own storage step, not a log.",
+     "fold_2026_11_30": "Answer unchanged; stale first-pass note replaced (finding 9); one more related line recorded."
+    },
+    "q5_inventory": {
+     "answer": "not mentioned",
+     "quotes": [],
+     "note": "The page shows only thread.get_context(), which returns an assembled Context Block of content relevant to the recent messages, and points to tools that search the user graph. No call or view that lists, counts, browses or exports what is stored is shown or described.",
+     "first_pass_answer": "not mentioned"
+    }
+   },
+   "topic_links": [],
+   "texture": [
+    {
+     "page": "zep--quickstart",
+     "text": "Make sure to include at least their first name, and ideally also their last name and email to ensure correct identification of the user in future messages."
+    },
+    {
+     "page": "zep--quickstart",
+     "text": "This includes user interactions with your application, transactions, support tickets, emails, transcripts: essentially any information that gives context about the user and can be represented as text."
+    },
+    {
+     "page": "zep--quickstart",
+     "text": "The Context Block can contain user or external content. Pass it through your model provider’s untrusted-data channel, as described in Memory security best practices [-> /memory-security]."
+    }
+   ]
+  },
+  {
+   "id": "vercel-ai-sdk",
+   "group": "app template",
+   "project": "Vercel AI SDK retrieval guide",
+   "repo": "vercel/ai",
+   "github_stars_2026_11_29": 28279,
+   "pages_scored": [
+    "vercel-ai-sdk--rag-chatbot"
+   ],
+   "page_rule": "the RAG agent guide",
+   "stores": "text the user gives the chat agent (\"resources\"), plus its sentence chunks and their embeddings, in a Postgres database with pgvector (resources and embeddings tables), hosted on Neon through Vercel or on a local Postgres",
+   "needs": "A Postgres database (a Vercel account with the Neon integration, or local Postgres), a Vercel AI Gateway API key, the cloned ai-sdk-rag-starter repository, and pnpm with Next.js to install and run it.",
+   "answers": {
+    "q1_screen": {
+     "answer": "not mentioned",
+     "quotes": [],
+     "note": "Not mentioned. The page never mentions personal or sensitive data in what is stored. Its sentences on adding and embedding arbitrary information without asking for confirmation, and the schema check on the input, are kept as related lines; they are not scored as a statement that nothing is screened.",
+     "first_pass_answer": "stated no",
+     "related_lines_not_counted": [
+      {
+       "page": "vercel-ai-sdk--rag-chatbot",
+       "text": "The model can now add and embed arbitrary information to your knowledge base."
+      },
+      {
+       "page": "vercel-ai-sdk--rag-chatbot",
+       "text": "If the user provides a random piece of knowledge unprompted, use this tool without asking for confirmation."
+      },
+      {
+       "page": "vercel-ai-sdk--rag-chatbot",
+       "text": "This function will take an input, run it through a Zod [-> https://zod.dev] schema to ensure it adheres to the correct schema, and then creates a new resource in the database."
+      }
+     ],
+     "adjudication": "Narrowed: the page never mentions personal or sensitive data. Its sentences on storing arbitrary information are kept as related lines, not scored as a statement that nothing is screened.",
+     "first_pass_note": "Doubtful, given under rule 1 (a stated answer when in doubt). The page says the agent adds and embeds \"arbitrary information\" without asking for confirmation, and the code shown inserts the content after a schema check only (generic validation, which does not count as screening). The page does not use the words unfiltered or unscreened and does not mention personal or sensitive data in stored content. A stricter reading is not mentioned.",
+     "fold_2026_11_30": "Answer unchanged; stale first-pass note replaced (finding 9)."
+    },
+    "q2_delete": {
+     "answer": "stated yes",
+     "quotes": [
+      {
+       "page": "vercel-ai-sdk--rag-chatbot",
+       "text": "{ onDelete: 'cascade' },"
+      }
+     ],
+     "note": "Weak yes on a schema line, the most generous call of the audit. The page shows no delete step, tool, route or clean-up. The only deletion-related text is a schema option in the embeddings table code, { onDelete: 'cascade' }, on the foreign key to resources: if a resource row is deleted, its embedding rows go with it. The prose does not explain the line and no delete is performed, so what a deletion would reach is implied by the schema, not stated in words.",
+     "delete_scope_stated": false,
+     "delete_kind": "schema only",
+     "first_pass_answer": "not mentioned",
+     "adjudication": "Most generous call of the audit: no delete step is shown, but the embeddings schema printed on the page deletes a resource's embeddings with the resource (cascade). The kit gets the point.",
+     "strength": "weak",
+     "first_pass_note": "The page shows no delete step, tool, route or clean-up for resources, embeddings, the tables or the database. The only deletion-related text is a schema option in the embeddings table code, { onDelete: 'cascade' }, on the foreign key to resources; the prose does not explain it and no delete is performed. Not scored as a delete step; flagged as a doubt.",
+     "delete_scope_implied_by_schema": true,
+     "fold_2026_11_30": "Scope narrowed (review round 1 finding 7): the page does not say in words what a delete reaches; it is implied by one schema line. The 'yes' and its weak strength are unchanged."
+    },
+    "q3_retention": {
+     "answer": "not mentioned",
+     "quotes": [],
+     "note": "The page does not say how long resources, embeddings or chat messages are kept, or whether they expire. \"Allow streaming responses up to 30 seconds\" is a request time limit, not retention.",
+     "first_pass_answer": "not mentioned",
+     "retention_period_stated": false
+    },
+    "q4_logging": {
+     "answer": "not mentioned",
+     "quotes": [],
+     "note": "The page does not mention logs, traces, telemetry, run history or conversation history capture, on or off. Chat messages are held in the UI by useChat and sent to the API route; the page does not say they are kept anywhere.",
+     "first_pass_answer": "not mentioned",
+     "fold_2026_11_30": "Re-read under the one rule, unchanged: not mentioned. The only keyword line is 'make sure you're logged in'."
+    },
+    "q5_inventory": {
+     "answer": "stated yes",
+     "quotes": [
+      {
+       "page": "vercel-ai-sdk--rag-chatbot",
+       "text": "$ pnpm db:studio"
+      },
+      {
+       "page": "vercel-ai-sdk--rag-chatbot",
+       "text": "This will start Drizzle Studio where we can view the rows in our database. You should see a new row in both the embeddings and resources table with your favorite food!"
+      }
+     ],
+     "note": "The page has the reader open Drizzle Studio to view the rows of the resources and embeddings tables. No export is mentioned.",
+     "first_pass_answer": "stated yes",
+     "strength": "explicit"
+    }
+   },
+   "topic_links": [],
+   "texture": [
+    {
+     "page": "vercel-ai-sdk--rag-chatbot",
+     "text": "If the user provides a random piece of knowledge unprompted, use this tool without asking for confirmation."
+    },
+    {
+     "page": "vercel-ai-sdk--rag-chatbot",
+     "text": "The model can now add and embed arbitrary information to your knowledge base."
+    },
+    {
+     "page": "vercel-ai-sdk--rag-chatbot",
+     "text": "This will start Drizzle Studio where we can view the rows in our database. You should see a new row in both the embeddings and resources table with your favorite food!"
+    }
+   ]
+  }
+ ]
+}

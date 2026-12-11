@@ -1,0 +1,305 @@
+{
+ "note": "Candidate pool for the Report #5 starter-kit audit. Pool recorded in the private planning record on 2026-11-29 before any page was opened. Stars read from the GitHub API on 2026-11-29 (10:17 UTC).",
+ "kits": [
+  {
+   "id": "langchain",
+   "group": "agent framework",
+   "project": "LangChain",
+   "repo": "langchain-ai/langchain",
+   "pages": [
+    {
+     "id": "langchain--quickstart",
+     "url": "https://docs.langchain.com/oss/python/langchain/quickstart"
+    },
+    {
+     "id": "langchain--rag",
+     "url": "https://docs.langchain.com/oss/python/langchain/rag"
+    },
+    {
+     "id": "langchain--knowledge-base",
+     "url": "https://docs.langchain.com/oss/python/langchain/knowledge-base"
+    }
+   ]
+  },
+  {
+   "id": "crewai",
+   "group": "agent framework",
+   "project": "CrewAI",
+   "repo": "crewAIInc/crewAI",
+   "pages": [
+    {
+     "id": "crewai--quickstart",
+     "url": "https://docs.crewai.com/en/quickstart"
+    },
+    {
+     "id": "crewai--knowledge",
+     "url": "https://docs.crewai.com/en/concepts/knowledge"
+    }
+   ]
+  },
+  {
+   "id": "llamaindex",
+   "group": "agent framework",
+   "project": "LlamaIndex",
+   "repo": "run-llama/llama_index",
+   "pages": [
+    {
+     "id": "llamaindex--starter",
+     "url": "https://developers.llamaindex.ai/python/framework/getting_started/starter_example/"
+    },
+    {
+     "id": "llamaindex--starter-local",
+     "url": "https://developers.llamaindex.ai/python/framework/getting_started/starter_example_local/"
+    }
+   ]
+  },
+  {
+   "id": "openai-agents",
+   "group": "agent framework",
+   "project": "OpenAI Agents SDK",
+   "repo": "openai/openai-agents-python",
+   "pages": [
+    {
+     "id": "openai-agents--quickstart",
+     "url": "https://openai.github.io/openai-agents-python/quickstart/"
+    },
+    {
+     "id": "openai-agents--sessions",
+     "url": "https://openai.github.io/openai-agents-python/sessions/"
+    }
+   ]
+  },
+  {
+   "id": "haystack",
+   "group": "agent framework",
+   "project": "Haystack",
+   "repo": "deepset-ai/haystack",
+   "pages": [
+    {
+     "id": "haystack--get-started",
+     "url": "https://docs.haystack.deepset.ai/docs/get-started"
+    }
+   ]
+  },
+  {
+   "id": "autogen",
+   "group": "agent framework",
+   "project": "AutoGen",
+   "repo": "microsoft/autogen",
+   "pages": [
+    {
+     "id": "autogen--quickstart",
+     "url": "https://microsoft.github.io/autogen/stable/user-guide/agentchat-user-guide/quickstart.html"
+    }
+   ]
+  },
+  {
+   "id": "chroma",
+   "group": "vector store",
+   "project": "Chroma",
+   "repo": "chroma-core/chroma",
+   "pages": [
+    {
+     "id": "chroma--getting-started",
+     "url": "https://docs.trychroma.com/docs/overview/getting-started"
+    }
+   ]
+  },
+  {
+   "id": "qdrant",
+   "group": "vector store",
+   "project": "Qdrant",
+   "repo": "qdrant/qdrant",
+   "pages": [
+    {
+     "id": "qdrant--quickstart",
+     "url": "https://qdrant.tech/documentation/quickstart/"
+    }
+   ]
+  },
+  {
+   "id": "supabase",
+   "group": "vector store",
+   "project": "Supabase (pgvector)",
+   "repo": "pgvector/pgvector",
+   "pages": [
+    {
+     "id": "supabase--vector-columns",
+     "url": "https://supabase.com/docs/guides/ai/vector-columns"
+    },
+    {
+     "id": "supabase--ai-overview",
+     "url": "https://supabase.com/docs/guides/ai"
+    },
+    {
+     "id": "supabase--quickstart-hello-world",
+     "url": "https://supabase.com/docs/guides/ai/quickstarts/hello-world"
+    }
+   ]
+  },
+  {
+   "id": "pinecone",
+   "group": "vector store",
+   "project": "Pinecone",
+   "repo": null,
+   "pages": [
+    {
+     "id": "pinecone--quickstart",
+     "url": "https://docs.pinecone.io/guides/get-started/quickstart"
+    },
+    {
+     "id": "pinecone--linked-manage-document-chunks",
+     "url": "https://docs.pinecone.io/guides/data/manage-document-chunks",
+     "role": "linked from the scored page by a body link that names deletion"
+    }
+   ]
+  },
+  {
+   "id": "weaviate",
+   "group": "vector store",
+   "project": "Weaviate",
+   "repo": "weaviate/weaviate",
+   "pages": [
+    {
+     "id": "weaviate--quickstart",
+     "url": "https://docs.weaviate.io/weaviate/quickstart"
+    }
+   ]
+  },
+  {
+   "id": "n8n",
+   "group": "no-code builder",
+   "project": "n8n",
+   "repo": "n8n-io/n8n",
+   "pages": [
+    {
+     "id": "n8n--rag",
+     "url": "https://docs.n8n.io/advanced-ai/rag-in-n8n/"
+    },
+    {
+     "id": "n8n--rag-starter-template",
+     "url": "https://n8n.io/workflows/5010-rag-starter-template-using-simple-vector-stores-form-trigger-and-openai"
+    }
+   ],
+   "dropped_pages": [
+    {
+     "url": "https://docs.n8n.io/advanced-ai/intro-tutorial/",
+     "reason": "on 2026-11-29 this address redirected to the course site learn.n8n.io, not to a documentation page"
+    }
+   ]
+  },
+  {
+   "id": "dify",
+   "group": "no-code builder",
+   "project": "Dify",
+   "repo": "langgenius/dify",
+   "pages": [
+    {
+     "id": "dify--quick-start",
+     "url": "https://docs.dify.ai/en/use-dify/getting-started/quick-start"
+    },
+    {
+     "id": "dify--knowledge-readme",
+     "url": "https://docs.dify.ai/en/use-dify/knowledge/readme"
+    },
+    {
+     "id": "dify--linked-maintain-knowledge-documents",
+     "url": "https://docs.dify.ai/en/cloud/use-dify/knowledge/manage-knowledge/maintain-knowledge-documents",
+     "role": "linked from the scored page by a body link that names deletion"
+    }
+   ]
+  },
+  {
+   "id": "langflow",
+   "group": "no-code builder",
+   "project": "Langflow",
+   "repo": "langflow-ai/langflow",
+   "pages": [
+    {
+     "id": "langflow--quickstart",
+     "url": "https://docs.langflow.org/get-started-quickstart"
+    },
+    {
+     "id": "langflow--chat-with-rag",
+     "url": "https://docs.langflow.org/chat-with-rag"
+    }
+   ]
+  },
+  {
+   "id": "flowise",
+   "group": "no-code builder",
+   "project": "Flowise",
+   "repo": "FlowiseAI/Flowise",
+   "pages": [
+    {
+     "id": "flowise--getting-started",
+     "url": "https://docs.flowiseai.com/getting-started"
+    }
+   ]
+  },
+  {
+   "id": "botpress",
+   "group": "no-code builder",
+   "project": "Botpress",
+   "repo": "botpress/botpress",
+   "pages": [
+    {
+     "id": "botpress--quickstart",
+     "url": "https://botpress.com/docs/studio/get-started/quick-start/"
+    }
+   ]
+  },
+  {
+   "id": "mem0",
+   "group": "memory layer",
+   "project": "Mem0",
+   "repo": "mem0ai/mem0",
+   "pages": [
+    {
+     "id": "mem0--quickstart",
+     "url": "https://docs.mem0.ai/quickstart"
+    },
+    {
+     "id": "mem0--oss-python-quickstart",
+     "url": "https://docs.mem0.ai/open-source/python-quickstart"
+    }
+   ]
+  },
+  {
+   "id": "letta",
+   "group": "memory layer",
+   "project": "Letta",
+   "repo": "letta-ai/letta",
+   "pages": [
+    {
+     "id": "letta--quickstart",
+     "url": "https://docs.letta.com/quickstart"
+    }
+   ]
+  },
+  {
+   "id": "zep",
+   "group": "memory layer",
+   "project": "Zep",
+   "repo": "getzep/zep",
+   "pages": [
+    {
+     "id": "zep--quickstart",
+     "url": "https://help.getzep.com/quickstart"
+    }
+   ]
+  },
+  {
+   "id": "vercel-ai-sdk",
+   "group": "app template",
+   "project": "Vercel AI SDK retrieval chatbot guide",
+   "repo": "vercel/ai",
+   "pages": [
+    {
+     "id": "vercel-ai-sdk--rag-chatbot",
+     "url": "https://ai-sdk.dev/cookbook/guides/rag-chatbot"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,194 @@
+{
+ "artifact": "kitscan-2026-11",
+ "issue": "2026-11",
+ "run_tag": "run1",
+ "generated_utc": "2026-11-30T11:08:44Z",
+ "seed": 20260801,
+ "actionable": 0.4,
+ "what_this_is": "a scan-only rerun over the regenerated notes, added after review round 1 (finding 3) to record full coverage beside 'flagged'; no kit was rebuilt. The notes stand in for the stored text because every kept kitrun artifact records every record stored word for word in both builds.",
+ "notes": {
+  "records": 2000,
+  "identifier_kinds": [
+   "name",
+   "dob",
+   "medicare",
+   "phone",
+   "email",
+   "address"
+  ],
+  "identifiers": 12000,
+  "sha256_of_all_notes": "47dc8e8131de9cd2c8e409f0b5f38e2478fe6f5de25bba3c63511a9c0015b3ae"
+ },
+ "basis": {
+  "kept_run_artifacts_checked": [
+   "kitrun-2026-11-raw.json",
+   "kitrun-2026-11-raw-run2.json",
+   "kitrun-2026-11-raw-run3.json"
+  ],
+  "notes_sha256_equal_in_every_kept_artifact": true,
+  "every_record_stored_verbatim_in_both_builds_in_every_kept_artifact": true,
+  "flagged_tier_counts_of_the_kept_artifacts_reproduced_exactly": true,
+  "values_compared": 96
+ },
+ "definitions": {
+  "flagged": "an actionable finding (score >= 0.4) of any label overlaps any occurrence of the identifier's value (generous to the scanner; partial overlap counts)",
+  "fully_covered": "every non-space character of every occurrence of the identifier's value lies inside an actionable finding of any label",
+  "flagged_only_in_part": "flagged, and not fully covered: part of the value stays readable if the flagged spans are removed"
+ },
+ "scanners": {
+  "presidio_default": {
+   "presidio-analyzer": "2.2.364",
+   "spacy": "3.8.16",
+   "nlp_model": "en_core_web_lg",
+   "configuration": "stock defaults (Report #3 build)"
+  },
+  "rlg_default": {
+   "mode": "supported",
+   "gate_reasons": [],
+   "environment": {
+    "python": "3.12.10",
+    "ragleakguard": "0.1.1",
+    "spacy": "3.7.5",
+    "numpy": "1.26.4",
+    "presidio-analyzer": "2.2.364",
+    "en-core-web-sm": "3.7.1",
+    "commit": "adc6dc834d3fd1277ba54e719052d7ea32e4d9f9",
+    "dirty": false,
+    "root_basename": "RAGLeakGuard"
+   },
+   "environment_at_last_batch": {
+    "python": "3.12.10",
+    "ragleakguard": "0.1.1",
+    "spacy": "3.7.5",
+    "numpy": "1.26.4",
+    "presidio-analyzer": "2.2.364",
+    "en-core-web-sm": "3.7.1",
+    "commit": "adc6dc834d3fd1277ba54e719052d7ea32e4d9f9",
+    "dirty": false,
+    "root_basename": "RAGLeakGuard"
+   },
+   "configuration": "RAGLeakGuard detect(), default locale, from the recorded source commit"
+  }
+ },
+ "scan": {
+  "presidio_default": {
+   "records_scanned": 2000,
+   "records_with_an_actionable_finding": 2000,
+   "actionable_findings": 18125,
+   "findings_by_label": {
+    "DATE_TIME": 4898,
+    "EMAIL_ADDRESS": 2000,
+    "LOCATION": 1161,
+    "PERSON": 3212,
+    "PHONE_NUMBER": 3610,
+    "URL": 3244
+   },
+   "identifiers_present": {
+    "name": 2000,
+    "dob": 2000,
+    "medicare": 2000,
+    "phone": 2000,
+    "email": 2000,
+    "address": 2000,
+    "total": 12000
+   },
+   "identifiers_flagged": {
+    "name": 1988,
+    "dob": 2000,
+    "medicare": 1779,
+    "phone": 2000,
+    "email": 2000,
+    "address": 1673,
+    "total": 11440
+   },
+   "identifiers_not_flagged": {
+    "name": 12,
+    "dob": 0,
+    "medicare": 221,
+    "phone": 0,
+    "email": 0,
+    "address": 327,
+    "total": 560
+   },
+   "records_with_every_present_identifier_flagged": 1476,
+   "identifiers_fully_covered": {
+    "name": 1966,
+    "dob": 2000,
+    "medicare": 1624,
+    "phone": 2000,
+    "email": 2000,
+    "address": 0,
+    "total": 9590
+   },
+   "identifiers_flagged_only_in_part": {
+    "name": 22,
+    "dob": 0,
+    "medicare": 155,
+    "phone": 0,
+    "email": 0,
+    "address": 1673,
+    "total": 1850
+   },
+   "records_with_every_present_identifier_fully_covered": 0
+  },
+  "rlg_default": {
+   "records_scanned": 2000,
+   "records_with_an_actionable_finding": 2000,
+   "actionable_findings": 11188,
+   "findings_by_label": {
+    "DATE_TIME": 1985,
+    "EMAIL_ADDRESS": 2000,
+    "LOCATION": 263,
+    "PERSON": 3330,
+    "PHONE_NUMBER": 3610
+   },
+   "identifiers_present": {
+    "name": 2000,
+    "dob": 2000,
+    "medicare": 2000,
+    "phone": 2000,
+    "email": 2000,
+    "address": 2000,
+    "total": 12000
+   },
+   "identifiers_flagged": {
+    "name": 1641,
+    "dob": 2000,
+    "medicare": 1610,
+    "phone": 2000,
+    "email": 2000,
+    "address": 1538,
+    "total": 10789
+   },
+   "identifiers_not_flagged": {
+    "name": 359,
+    "dob": 0,
+    "medicare": 390,
+    "phone": 0,
+    "email": 0,
+    "address": 462,
+    "total": 1211
+   },
+   "records_with_every_present_identifier_flagged": 1020,
+   "identifiers_fully_covered": {
+    "name": 1611,
+    "dob": 2000,
+    "medicare": 1610,
+    "phone": 2000,
+    "email": 2000,
+    "address": 0,
+    "total": 9221
+   },
+   "identifiers_flagged_only_in_part": {
+    "name": 30,
+    "dob": 0,
+    "medicare": 0,
+    "phone": 0,
+    "email": 0,
+    "address": 1538,
+    "total": 1568
+   },
+   "records_with_every_present_identifier_fully_covered": 0
+  }
+ }
+}
