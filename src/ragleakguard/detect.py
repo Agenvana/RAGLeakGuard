@@ -37,8 +37,14 @@ class MissingDetectionDependencyError(DetectionRuntimeError):
 class MissingDetectionModelError(DetectionRuntimeError):
     """Raised when the required detection model is unavailable."""
 
-# Australian Medicare-style number (matches our synthetic fixture; tune for production).
-_MEDICARE_PATTERN = r"\b[2-6]\d{7}\s?\d\s?\d\b"
+# Australian Medicare-style number: ten digits, the first one 2 to 6. Shape only: the ninth
+# (check) digit is NOT validated, so a look-alike of the right shape is labelled too.
+_MEDICARE_PATTERN = (
+    r"\b[2-6](?:"
+    r"\d{3}\s\d{5}\s\d"       # 4655 04518 5   card layout, 4-5-1 with spaces
+    r"|\d{7}\s?\d\s?\d"       # 4655045185 / 46550451 8 5   unspaced, or 8-1-1
+    r")\b"
+)
 
 # Australian phone numbers. Presidio's PHONE_NUMBER (Google libphonenumber, default region)
 # misses most AU formats when the country code is absent — a recall gap, and a missed number is
