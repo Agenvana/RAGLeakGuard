@@ -114,6 +114,20 @@ def test_similar_looking_invalid_numbers_are_not_labelled(look_alike):
     assert _medicare(f"Patient on Medicare {look_alike} attended today.") == []
 
 
+@pytest.mark.parametrize("split", [
+    "4655\n04518 5",      # line break after the first group
+    "4655 04518\n5",      # line break before the last digit
+    "4655\n04518\n5",     # each group on its own line
+    "4655\r\n04518 5",    # Windows line break
+    "4655\t04518\t5",     # tab-separated columns
+    "4655\u00a004518\u00a05",  # non-breaking spaces
+])
+def test_groups_split_across_lines_are_not_joined(split):
+    # The card layout is one line with ordinary spaces. Digit groups that only sit near each
+    # other, on separate lines or in separate columns, are not one Medicare number.
+    assert _medicare(f"Patient on Medicare {split} attended today.") == []
+
+
 @pytest.mark.parametrize("text", [
     "My mobile is 0412 345 678, text anytime.",
     "Call the clinic on 02 9412 5678 to confirm.",
@@ -129,6 +143,46 @@ def test_similar_looking_invalid_numbers_are_not_labelled(look_alike):
 ])
 def test_other_digit_groups_are_not_labelled_medicare(text):
     assert _medicare(text) == []
+
+
+def _mask(text, findings, threshold=0.4):
+    """Character mask as Report #4 defines it (reports/findings/src/scam_kit.py, `redact`):
+    every character covered by a finding at or above the actionable score is removed, and each
+    covered run is replaced by the label or labels that covered it. RAGLeakGuard has no
+    redaction command of its own; this is the rule its findings were measured with."""
+    actionable = sorted((f for f in findings if f["score"] >= threshold),
+                        key=lambda f: (f["start"], f["end"]))
+    covered = [False] * len(text)
+    for f in actionable:
+        for k in range(max(0, f["start"]), min(len(text), f["end"])):
+            covered[k] = True
+    out, i = [], 0
+    while i < len(text):
+        if not covered[i]:
+            out.append(text[i])
+            i += 1
+            continue
+        j = i
+        while j < len(text) and covered[j]:
+            j += 1
+        labels = []
+        for f in actionable:
+            if f["start"] < j and i < f["end"] and f["type"] not in labels:
+                labels.append(f["type"])
+        out.append("<" + "|".join(labels) + ">")
+        i = j
+    return "".join(out)
+
+
+def test_masking_removes_the_whole_number_and_keeps_the_surrounding_text():
+    # detect() output through the Report #4 mask: every finding is applied, not only the
+    # Medicare one, so anything else the scan touched would show up in the expected text.
+    text = f"Patient on Medicare {SPACED} attended today."
+    masked = _mask(text, _detect(text))
+    assert masked == "Patient on Medicare <AU_MEDICARE> attended today."
+    assert not any(ch.isdigit() for ch in masked)
+    # Before the fix the same sentence masked to "... Medicare <PHONE_NUMBER> ...".
+    assert _mask(text, _detect(text, locale=None)) == "Patient on Medicare <PHONE_NUMBER> attended today."
 
 
 def test_check_digit_is_not_validated():

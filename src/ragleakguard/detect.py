@@ -39,10 +39,12 @@ class MissingDetectionModelError(DetectionRuntimeError):
 
 # Australian Medicare-style number: ten digits, the first one 2 to 6. Shape only: the ninth
 # (check) digit is NOT validated, so a look-alike of the right shape is labelled too.
+# The card layout accepts one ordinary space (U+0020) between its groups and nothing else, so
+# digit groups on separate lines or in tab-separated columns are not joined into one number.
 _MEDICARE_PATTERN = (
     r"\b[2-6](?:"
-    r"\d{3}\s\d{5}\s\d"       # 4655 04518 5   card layout, 4-5-1 with spaces
-    r"|\d{7}\s?\d\s?\d"       # 4655045185 / 46550451 8 5   unspaced, or 8-1-1
+    r"\d{3}[ ]\d{5}[ ]\d"     # 4655 04518 5   card layout, 4-5-1 with single spaces
+    r"|\d{7}\s?\d\s?\d"       # 4655045185 / 46550451 8 5   unspaced, or 8-1-1 (unchanged)
     r")\b"
 )
 
